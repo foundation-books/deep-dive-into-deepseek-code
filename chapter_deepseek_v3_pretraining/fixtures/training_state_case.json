@@ -1,0 +1,32 @@
+{
+  "parameters": {
+    "dense": 64,
+    "shared": 16,
+    "router": 8,
+    "routed_experts": [24, 24, 24, 24]
+  },
+  "routing": {
+    "tokens": 12,
+    "top_k": 2,
+    "expert_loads": [6, 5, 7, 6]
+  },
+  "storage": {
+    "parameter_bytes": 2,
+    "gradient_bytes": 2,
+    "optimizer_moment_bytes": 4,
+    "optimizer_moments": 2,
+    "activation_bytes": 2,
+    "activation_width": 8,
+    "origin_record_bytes": 4,
+    "temporary_bytes": 128,
+    "optimizer_shards": 4
+  },
+  "checkpoint_fields": [
+    "parameters",
+    "optimizer",
+    "scheduler",
+    "rng",
+    "data",
+    "metadata"
+  ]
+}

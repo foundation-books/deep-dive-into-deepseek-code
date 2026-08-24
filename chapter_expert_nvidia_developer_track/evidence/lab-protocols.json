@@ -1,0 +1,325 @@
+{
+  "protocols": {
+    "deepep": {
+      "claim_boundary": "A correctness-gated all-rank dispatch/combine capture supports only the recorded topology, route distribution, bytes, revisions, and runtime settings; it does not establish general scale-out or overlap behavior.",
+      "default_stages": [
+        "correctness",
+        "timing",
+        "nsys"
+      ],
+      "pending_marker": "PENDING_RESULT_APP_NVIDIA_DEEPEP_NSYS_SCALEOUT",
+      "required_paths": [
+        "semantic.operation",
+        "semantic.shape.tokens",
+        "semantic.shape.hidden",
+        "semantic.shape.top_k",
+        "semantic.shape.experts",
+        "semantic.route_distribution",
+        "semantic.byte_rule",
+        "artifact.sources",
+        "execution.target.argv",
+        "execution.target.cwd",
+        "execution.rank_map",
+        "execution.topology_artifacts",
+        "execution.runtime_identity",
+        "execution.all_rank_evidence",
+        "measurement.per_rank_fields",
+        "measurement.trace_domains",
+        "capture.stages"
+      ],
+      "template": {
+        "artifact": {
+          "sources": []
+        },
+        "capture": {
+          "stages": [
+            "correctness",
+            "timing",
+            "nsys"
+          ]
+        },
+        "claim": {
+          "admission": "protocol_only",
+          "denominator": null,
+          "exclusions": [],
+          "review": null,
+          "supported_statement": null
+        },
+        "execution": {
+          "all_rank_evidence": null,
+          "environment": {},
+          "rank_map": null,
+          "runtime_identity": null,
+          "target": {
+            "argv": [],
+            "cwd": null,
+            "environment": {}
+          },
+          "topology_artifacts": []
+        },
+        "measurement": {
+          "observations": [],
+          "per_rank_fields": [
+            "dispatch_bytes",
+            "combine_bytes",
+            "latency",
+            "waiting"
+          ],
+          "trace_domains": [
+            "cuda",
+            "nvtx",
+            "nccl"
+          ]
+        },
+        "semantic": {
+          "byte_rule": null,
+          "operation": "dispatch-and-combine",
+          "route_distribution": null,
+          "shape": {
+            "experts": null,
+            "hidden": null,
+            "tokens": null,
+            "top_k": null
+          }
+        }
+      }
+    },
+    "deepgemm": {
+      "claim_boundary": "A captured signature establishes correctness and profiler behavior only for the exact dtype, layout, quantization, JIT state, symbol, revision, and GPU recorded in the packet.",
+      "default_stages": [
+        "correctness",
+        "memcheck",
+        "timing",
+        "ncu",
+        "nsys"
+      ],
+      "pending_marker": "PENDING_RESULT_APP_NVIDIA_DEEPGEMM_NCU",
+      "required_paths": [
+        "semantic.signature.m",
+        "semantic.signature.n",
+        "semantic.signature.k",
+        "semantic.dtypes",
+        "semantic.layouts",
+        "semantic.quantization",
+        "semantic.oracle",
+        "artifact.sources",
+        "execution.target.argv",
+        "execution.target.cwd",
+        "execution.jit_state",
+        "execution.selected_symbol",
+        "execution.generated_artifacts",
+        "measurement.timing_boundary",
+        "measurement.warmup",
+        "measurement.repetitions",
+        "measurement.ncu_kernel_filter",
+        "capture.stages"
+      ],
+      "template": {
+        "artifact": {
+          "sources": []
+        },
+        "capture": {
+          "stages": [
+            "correctness",
+            "memcheck",
+            "timing",
+            "ncu",
+            "nsys"
+          ]
+        },
+        "claim": {
+          "admission": "protocol_only",
+          "denominator": null,
+          "exclusions": [],
+          "review": null,
+          "supported_statement": null
+        },
+        "execution": {
+          "environment": {},
+          "generated_artifacts": [],
+          "jit_state": null,
+          "selected_symbol": null,
+          "target": {
+            "argv": [],
+            "cwd": null,
+            "environment": {}
+          }
+        },
+        "measurement": {
+          "ncu_kernel_filter": null,
+          "observations": [],
+          "repetitions": null,
+          "timing_boundary": null,
+          "warmup": null
+        },
+        "semantic": {
+          "dtypes": null,
+          "layouts": null,
+          "operation": "matrix multiplication",
+          "oracle": null,
+          "quantization": null,
+          "signature": {
+            "k": null,
+            "m": null,
+            "n": null
+          }
+        }
+      }
+    },
+    "flashmla": {
+      "claim_boundary": "A captured fixture supports only the recorded dense or sparse decode/prefill path and architecture; source eligibility alone is not SM90 or SM100 execution evidence.",
+      "default_stages": [
+        "correctness",
+        "memcheck",
+        "timing",
+        "ncu",
+        "nsys"
+      ],
+      "pending_marker": "PENDING_RESULT_APP_NVIDIA_FLASHMLA_SM90_SM100",
+      "required_paths": [
+        "semantic.mode",
+        "semantic.shape",
+        "semantic.causal",
+        "semantic.cache_contract",
+        "semantic.oracle.output",
+        "semantic.oracle.lse",
+        "artifact.sources",
+        "artifact.extension_hash",
+        "execution.target.argv",
+        "execution.target.cwd",
+        "execution.selected_architecture_path",
+        "execution.selected_symbol",
+        "measurement.ncu_kernel_filter",
+        "capture.stages"
+      ],
+      "template": {
+        "artifact": {
+          "extension_hash": null,
+          "sources": []
+        },
+        "capture": {
+          "stages": [
+            "correctness",
+            "memcheck",
+            "timing",
+            "ncu",
+            "nsys"
+          ]
+        },
+        "claim": {
+          "admission": "protocol_only",
+          "denominator": null,
+          "exclusions": [],
+          "review": null,
+          "supported_statement": null
+        },
+        "execution": {
+          "environment": {},
+          "selected_architecture_path": null,
+          "selected_symbol": null,
+          "target": {
+            "argv": [],
+            "cwd": null,
+            "environment": {}
+          }
+        },
+        "measurement": {
+          "ncu_kernel_filter": null,
+          "observations": []
+        },
+        "semantic": {
+          "cache_contract": null,
+          "causal": null,
+          "mode": null,
+          "operation": "multi-head latent attention",
+          "oracle": {
+            "lse": null,
+            "output": null
+          },
+          "shape": null
+        }
+      }
+    },
+    "tensorrt-llm": {
+      "claim_boundary": "A runtime comparison supports only matched records sharing the same workload-contract digest; engine construction and tuning are excluded from request-serving measurements.",
+      "default_stages": [
+        "correctness",
+        "timing",
+        "nsys"
+      ],
+      "pending_marker": "PENDING_RESULT_APP_NVIDIA_TRTLLM_DEEPSEEK_COMPARISON",
+      "required_paths": [
+        "semantic.model_digest",
+        "semantic.tokenizer_digest",
+        "semantic.chat_template_digest",
+        "semantic.workload_contract",
+        "artifact.runtime_identity",
+        "artifact.engine_digest",
+        "execution.target.argv",
+        "execution.target.cwd",
+        "execution.precision",
+        "execution.parallelism",
+        "execution.cache_policy",
+        "execution.selected_backend_evidence",
+        "measurement.warmup",
+        "measurement.request_count",
+        "measurement.serving_boundary",
+        "measurement.build_and_tuning_separate",
+        "measurement.comparison_group_id",
+        "capture.stages"
+      ],
+      "template": {
+        "artifact": {
+          "engine_digest": null,
+          "runtime_identity": null,
+          "sources": []
+        },
+        "capture": {
+          "stages": [
+            "correctness",
+            "timing",
+            "nsys"
+          ]
+        },
+        "claim": {
+          "admission": "protocol_only",
+          "denominator": null,
+          "exclusions": [
+            "engine build and tuning time"
+          ],
+          "review": null,
+          "supported_statement": null
+        },
+        "execution": {
+          "cache_policy": null,
+          "environment": {},
+          "parallelism": null,
+          "precision": null,
+          "selected_backend_evidence": null,
+          "target": {
+            "argv": [],
+            "cwd": null,
+            "environment": {}
+          }
+        },
+        "measurement": {
+          "build_and_tuning_separate": true,
+          "comparison_group_id": null,
+          "observations": [],
+          "request_count": null,
+          "serving_boundary": null,
+          "warmup": null
+        },
+        "semantic": {
+          "chat_template_digest": null,
+          "model_digest": null,
+          "operation": "request serving",
+          "tokenizer_digest": null,
+          "workload_contract": null
+        }
+      }
+    }
+  },
+  "record_kind": "protocol_catalog",
+  "schema_version": 1
+}

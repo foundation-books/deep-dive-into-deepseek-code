@@ -1,0 +1,19 @@
+{
+  "chunk_size": 1000,
+  "requests": [
+    {
+      "request_id": "decode-ready",
+      "arrival_tick": 0,
+      "prompt_tokens": 2000,
+      "output_tokens": 4,
+      "initially_prefilled": true
+    },
+    {
+      "request_id": "new-prompt",
+      "arrival_tick": 0,
+      "prompt_tokens": 3000,
+      "output_tokens": 2,
+      "initially_prefilled": false
+    }
+  ]
+}

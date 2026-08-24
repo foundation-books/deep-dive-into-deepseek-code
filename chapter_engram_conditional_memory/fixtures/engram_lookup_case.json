@@ -1,0 +1,28 @@
+{
+  "order": 2,
+  "pad_id": 0,
+  "heads": [
+    {"name": "h1", "table": "memory_a", "multipliers": [1, 1], "modulus": 4},
+    {"name": "h2", "table": "memory_b", "multipliers": [13, 7], "modulus": 17}
+  ],
+  "tables": {
+    "memory_a": {"0": [2.0, -1.0]},
+    "memory_b": {"6": [1.0, 1.0], "13": [3.0, -1.0]}
+  },
+  "gate_weights": [1.0, -1.0],
+  "gate_bias": 0.0,
+  "records": [
+    {
+      "record_id": "suffix-3-5",
+      "canonical_tokens": [3, 5],
+      "target_position": 1,
+      "hidden_state": [1.0, 0.0]
+    },
+    {
+      "record_id": "suffix-7-1",
+      "canonical_tokens": [7, 1],
+      "target_position": 1,
+      "hidden_state": [-1.0, 0.0]
+    }
+  ]
+}

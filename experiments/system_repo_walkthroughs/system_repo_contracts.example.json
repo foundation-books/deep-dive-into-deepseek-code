@@ -1,0 +1,393 @@
+{
+  "command": "python3 -B -m experiments.system_repo_walkthroughs.system_repo_walkthroughs build --output-dir experiments/system_repo_walkthroughs",
+  "contracts": {
+    "deepep": {
+      "chapter": "26",
+      "combined_in_original_order": [
+        {
+          "token": 0,
+          "y": [
+            1.2,
+            0.2
+          ]
+        },
+        {
+          "token": 1,
+          "y": [
+            0.4,
+            1.15
+          ]
+        },
+        {
+          "token": 2,
+          "y": [
+            1.625,
+            1.5
+          ]
+        }
+      ],
+      "dispatched_rows": [
+        {
+          "expert": 0,
+          "expert_output": [
+            1.0,
+            0.0
+          ],
+          "owner_rank": 0,
+          "token": 0,
+          "weight": 0.6
+        },
+        {
+          "expert": 2,
+          "expert_output": [
+            1.5,
+            0.5
+          ],
+          "owner_rank": 1,
+          "token": 0,
+          "weight": 0.4
+        },
+        {
+          "expert": 1,
+          "expert_output": [
+            0.25,
+            1.0
+          ],
+          "owner_rank": 0,
+          "token": 1,
+          "weight": 0.7
+        },
+        {
+          "expert": 3,
+          "expert_output": [
+            0.75,
+            1.5
+          ],
+          "owner_rank": 1,
+          "token": 1,
+          "weight": 0.3
+        },
+        {
+          "expert": 2,
+          "expert_output": [
+            1.5,
+            1.5
+          ],
+          "owner_rank": 1,
+          "token": 2,
+          "weight": 0.5
+        },
+        {
+          "expert": 3,
+          "expert_output": [
+            1.75,
+            1.5
+          ],
+          "owner_rank": 1,
+          "token": 2,
+          "weight": 0.5
+        }
+      ],
+      "expert_owner": {
+        "0": 0,
+        "1": 0,
+        "2": 1,
+        "3": 1
+      },
+      "fixture_type": "dispatch_combine_replay",
+      "invariants": {
+        "all_tokens_reconstructed_once": true,
+        "combine_order": "ascending original token id",
+        "topk_per_token": 2
+      }
+    },
+    "deepgemm": {
+      "chapter": "23",
+      "compiled_dims_examples": [
+        "",
+        "m",
+        "n",
+        "mn",
+        "mk"
+      ],
+      "fixture_type": "grouped_gemm_tolerance_contract",
+      "groups": [
+        {
+          "aligned_m": 8,
+          "group": 0,
+          "m_rows": 1
+        },
+        {
+          "aligned_m": 8,
+          "group": 1,
+          "m_rows": 1
+        }
+      ],
+      "max_abs_diff": 0.1894,
+      "pass_condition": "max_abs_diff <= recorded_dtype_and_shape_tolerance",
+      "quantized_output": [
+        [
+          0.0,
+          -3.875
+        ],
+        [
+          4.75,
+          3.90625
+        ]
+      ],
+      "reference_output": [
+        [
+          0.07729999999999992,
+          -3.9857
+        ],
+        [
+          4.9394,
+          3.8224
+        ]
+      ]
+    },
+    "dualpipe": {
+      "chapter": "29",
+      "communication_events_to_record": [
+        "append_irecv",
+        "append_isend",
+        "batch_isend_irecv",
+        "WeightGradStore.put",
+        "WeightGradStore.pop"
+      ],
+      "fixture_type": "schedule_trace_fields",
+      "idle_cells_in_toy_window": 8,
+      "note": "Toy trace for field naming, not a reproduced DualPipe throughput run.",
+      "slots": [
+        {
+          "direction": "up",
+          "microbatch": 0,
+          "op": "F",
+          "rank": 0,
+          "slot": 0
+        },
+        {
+          "direction": "down",
+          "microbatch": 3,
+          "op": "F",
+          "rank": 3,
+          "slot": 0
+        },
+        {
+          "direction": "up",
+          "microbatch": 0,
+          "op": "F&B",
+          "rank": 1,
+          "slot": 1
+        },
+        {
+          "direction": "down",
+          "microbatch": 3,
+          "op": "F&B",
+          "rank": 2,
+          "slot": 1
+        },
+        {
+          "direction": "up",
+          "microbatch": 0,
+          "op": "B",
+          "rank": 2,
+          "slot": 2
+        },
+        {
+          "direction": "down",
+          "microbatch": 3,
+          "op": "B",
+          "rank": 1,
+          "slot": 2
+        },
+        {
+          "direction": "up",
+          "microbatch": 0,
+          "op": "W",
+          "rank": 0,
+          "slot": 3
+        },
+        {
+          "direction": "down",
+          "microbatch": 3,
+          "op": "W",
+          "rank": 3,
+          "slot": 3
+        }
+      ]
+    },
+    "eplb": {
+      "chapter": "28",
+      "fixture_type": "placement_map_invariant",
+      "imbalance_ratio": 3.5,
+      "log2phy": [
+        [
+          0,
+          6
+        ],
+        [
+          1
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ]
+      ],
+      "logcnt": [
+        2,
+        1,
+        2,
+        1,
+        1,
+        1
+      ],
+      "logical_load": [
+        12.0,
+        4.0,
+        9.0,
+        3.0,
+        7.0,
+        2.0
+      ],
+      "num_physical_experts": 8,
+      "per_physical_load": [
+        6.0,
+        4.0,
+        4.5,
+        3.0,
+        7.0,
+        2.0,
+        6.0,
+        4.5
+      ],
+      "phy2log": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        0,
+        2
+      ]
+    },
+    "flashmla": {
+      "chapter": "22",
+      "dense_decode": {
+        "block_table_shape": [
+          2,
+          8
+        ],
+        "cache_seqlens": [
+          96,
+          112
+        ],
+        "k_cache_shape": [
+          8,
+          16,
+          1,
+          576
+        ],
+        "q_shape": [
+          2,
+          1,
+          4,
+          576
+        ],
+        "required_inputs": [
+          "q",
+          "k_cache",
+          "block_table",
+          "cache_seqlens",
+          "tile_scheduler_metadata"
+        ]
+      },
+      "fixture_type": "shape_and_layout_contract",
+      "sparse_fp8_decode": {
+        "bytes_per_token": {
+          "quantized_nope_fp8": 512,
+          "rope_bfloat16": 128,
+          "scale_factors_float32": 16,
+          "total": 656
+        },
+        "causal": false,
+        "indices_shape": [
+          2,
+          1,
+          8
+        ],
+        "is_fp8_kvcache": true
+      }
+    },
+    "serving_stack": {
+      "chapter": "20",
+      "compatibility_checks": [
+        "same prompt renders to same token ids across runtime adapters",
+        "same seed and sampling config produce comparable deterministic outputs",
+        "kernel fallback is recorded, not inferred from throughput alone"
+      ],
+      "component_trace": [
+        "tokenizer_or_chat_template",
+        "scheduler_batch_admission",
+        "mla_cache_layout",
+        "flashmla_or_attention_fallback",
+        "moe_router",
+        "deepep_dispatch",
+        "deepgemm_grouped_compute",
+        "deepep_combine",
+        "eplb_or_default_expert_placement",
+        "detokenizer_and_usage_accounting"
+      ],
+      "fixture_type": "serving_trace_schema",
+      "request_record": {
+        "max_new_tokens": 64,
+        "model": "deepseek-model-under-test",
+        "prompt_tokens": 256,
+        "sampling": {
+          "temperature": 0.0,
+          "top_p": 1.0
+        }
+      }
+    },
+    "threefs": {
+      "call_sequence": [
+        "hf3fs_iorcreate4",
+        "hf3fs_iovcreate",
+        "open",
+        "hf3fs_reg_fd",
+        "hf3fs_prep_io",
+        "hf3fs_submit_ios",
+        "hf3fs_wait_for_ios",
+        "hf3fs_iovdestroy",
+        "hf3fs_iordestroy"
+      ],
+      "chapter": "30",
+      "fio_plugin_surface": "benchmarks/fio_usrbio/hf3fs_usrbio.cpp",
+      "fixture_type": "usrbio_call_sequence",
+      "required_result_fields": [
+        "mountpoint",
+        "io_depth",
+        "block_size",
+        "read_or_write",
+        "bytes",
+        "latency_p50_ms",
+        "latency_p99_ms",
+        "throughput_gbps"
+      ],
+      "storage_bench_surface": "benchmarks/storage_bench/StorageBench.cc"
+    }
+  },
+  "record_id": "SYSTEM_REPO_WALKTHROUGHS_CONTRACTS_2026_06_30",
+  "schema": "system-repo-walkthroughs.v1",
+  "source_boundary": "Dependency-free teaching fixtures. These are not GPU benchmark results and not reproductions of DeepSeek private training runs."
+}

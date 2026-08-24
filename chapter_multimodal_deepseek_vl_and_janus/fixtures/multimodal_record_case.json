@@ -1,0 +1,76 @@
+{
+  "understanding": {
+    "input_artifacts": [
+      {
+        "path": "market_shelf.png",
+        "width": 1600,
+        "height": 960,
+        "mode": "RGB",
+        "sha256": "2bdd52fe70185ba1505d24577bae12360fd368363aba6c4e0418fe9a3612be2f"
+      }
+    ],
+    "processor": {
+      "name": "book-fixture-processor",
+      "revision": "fixture-v1",
+      "model_width": 384,
+      "model_height": 384,
+      "patch_size": 16,
+      "text_tokens": 80,
+      "special_tokens": 2
+    },
+    "model": {
+      "id": "book-authored-multimodal-fixture",
+      "revision": "fixture-v1"
+    },
+    "branch": "understand",
+    "prompt": "How many blue notebooks are to the right of the red mug?",
+    "run_config": {
+      "decode_mode": "exact_count",
+      "seed": 0
+    },
+    "output": {
+      "type": "text",
+      "value": "two"
+    },
+    "scoring": {
+      "kind": "exact_count_after_normalization",
+      "accepted_counts": [2]
+    }
+  },
+  "generation": {
+    "input_artifacts": [],
+    "processor": {
+      "name": "book-fixture-generator",
+      "revision": "fixture-v1",
+      "template": "text_to_image"
+    },
+    "model": {
+      "id": "book-authored-multimodal-fixture",
+      "revision": "fixture-v1"
+    },
+    "branch": "generate_ar",
+    "prompt": "A product shelf with one red mug left of two blue notebooks and a price label.",
+    "run_config": {
+      "seed": 0,
+      "temperature": 1.0,
+      "guidance": 5.0,
+      "image_token_count": 576
+    },
+    "output": {
+      "type": "image",
+      "path": "fixture-generation-output.jpg",
+      "width": 384,
+      "height": 384,
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "scoring": {
+      "kind": "shelf_prompt_rubric",
+      "requirements": [
+        "one red mug",
+        "two blue notebooks",
+        "mug left of notebooks",
+        "small price label"
+      ]
+    }
+  }
+}

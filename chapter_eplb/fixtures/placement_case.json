@@ -1,0 +1,5 @@
+{
+  "logical_loads": [70, 60, 50, 40],
+  "physical_slots": 8,
+  "devices": 4
+}

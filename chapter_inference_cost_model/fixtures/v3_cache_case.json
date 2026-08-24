@@ -1,0 +1,24 @@
+{
+  "toy": {
+    "layers": 2,
+    "prompt_lengths": [6, 3],
+    "decode_steps": 2,
+    "mha_kv_heads": 2,
+    "mqa_kv_heads": 1,
+    "query_heads": 2,
+    "key_dim": 4,
+    "value_dim": 4,
+    "head_dim": 4,
+    "latent_dim": 3,
+    "element_bytes": 2
+  },
+  "v3": {
+    "layers": 61,
+    "query_heads": 128,
+    "key_dim": 192,
+    "value_dim": 128,
+    "kv_lora_rank": 512,
+    "rope_dim": 64,
+    "element_bytes": 2
+  }
+}

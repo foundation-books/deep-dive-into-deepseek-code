@@ -1,0 +1,71 @@
+{
+  "artifact": {
+    "binary_hash": null,
+    "build_command": null,
+    "compiler_version": null,
+    "cuda_architecture": null,
+    "sources": []
+  },
+  "artifacts": [],
+  "claim": {
+    "admission": "protocol_only",
+    "denominator": null,
+    "exclusions": [
+      "No compatible NVIDIA GPU capture has been admitted.",
+      "The protocol does not establish a speedup, bottleneck, or production result."
+    ],
+    "review": null,
+    "supported_statement": null
+  },
+  "claim_boundary": "The committed source and capture protocol are runnable instructions, not evidence that the kernel ran or achieved any performance result.",
+  "component": "teaching-kernel",
+  "execution": {
+    "environment": {},
+    "selected_symbols": [],
+    "stream_and_graph_state": null,
+    "target": null,
+    "topology": null,
+    "warm_state": null
+  },
+  "measurement": {
+    "observations": [],
+    "profiler_perturbation_note": "Profiler-derived durations must remain separate from unprofiled event timing.",
+    "required_stages": [
+      "correctness",
+      "memcheck",
+      "initcheck",
+      "racecheck",
+      "synccheck",
+      "timing",
+      "ncu",
+      "nsys"
+    ],
+    "timing_boundary": "CUDA events around kernel launches after warmup; synchronize before admitting the observation.",
+    "tool_versions": {}
+  },
+  "pending_marker": "PENDING_RESULT_APP_NVIDIA_TEACHING_KERNEL_PROFILE",
+  "record_id": "NV-Track-1-pending-protocol",
+  "record_kind": "evidence_manifest",
+  "schema_version": 1,
+  "semantic": {
+    "dtypes": {
+      "accumulator": "float32",
+      "input": "float32",
+      "output": "float32"
+    },
+    "layouts": {
+      "a": "row-major",
+      "b": "row-major",
+      "c": "row-major"
+    },
+    "operation": "C = A x B",
+    "oracle": "CPU double-precision accumulation compared with explicit absolute and relative tolerances.",
+    "shape_parameters": [
+      "m",
+      "n",
+      "k"
+    ]
+  },
+  "stages": [],
+  "status": "pending"
+}

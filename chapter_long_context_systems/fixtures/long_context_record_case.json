@@ -1,0 +1,43 @@
+{
+  "instance": {
+    "document_tokens": 100000,
+    "evidence_positions": [5000, 50000],
+    "distractor_positions": [12000, 88000],
+    "required_records": ["ATLAS-CEDAR-17", "ATLAS-PACK-04"],
+    "distractor_records": ["ATLAS-CEDAR-Q1", "ATLAS-RELAY-11"],
+    "required_answer": "444 calibrated sensors"
+  },
+  "position_rows": [
+    {
+      "placement": "front",
+      "output": "ATLAS-CEDAR-17 and ATLAS-PACK-04 imply 444 calibrated sensors."
+    },
+    {
+      "placement": "middle",
+      "output": "ATLAS-CEDAR-17 implies 444 calibrated sensors."
+    },
+    {
+      "placement": "end",
+      "output": "ATLAS-CEDAR-17 and ATLAS-PACK-04 imply 468 calibrated sensors."
+    }
+  ],
+  "prefix_reuse": {
+    "prefix_tokens": 4000,
+    "suffix_tokens": 1000,
+    "requests": 10
+  },
+  "admission": {
+    "capacity_gib": 64.0,
+    "active_gib": 48.0,
+    "projected_request_gib": 20.0
+  },
+  "fairness": {
+    "short_baseline_p95_ttft": 0.4,
+    "short_mixed_p95_ttft": 7.8,
+    "maximum_ratio": 2.0,
+    "maximum_absolute_ttft": 5.0,
+    "long_request_progressed": true,
+    "long_request_starvation_seconds": 0.0,
+    "maximum_starvation_seconds": 10.0
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "stages": 4,
+  "microbatches": 8,
+  "schedule": "fill-drain"
+}

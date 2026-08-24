@@ -1,0 +1,93 @@
+{
+  "record_type": "mini_r1_verl_lab_contract",
+  "status": "execution_contract_not_completed_run",
+  "source_boundary": "Framework-level veRL mechanics only; not DeepSeek private R1 training evidence.",
+  "data": {
+    "train_path": "experiments/r1_rl_verl_practitioner/mini_r1_prompts.jsonl",
+    "validation_path": "experiments/r1_rl_verl_practitioner/mini_r1_prompts.jsonl",
+    "schema_fields": [
+      "data_source",
+      "prompt",
+      "ability",
+      "reward_model",
+      "extra_info"
+    ],
+    "max_response_tokens": 256,
+    "temperature": 0.7,
+    "group_size": 4
+  },
+  "reward": {
+    "module": "experiments/r1_rl_verl_practitioner/mini_r1_reward.py",
+    "entrypoint": "compute_score",
+    "unit_test_command": "python3 -B -m experiments.r1_rl_verl_practitioner.mini_r1_reward",
+    "tensor_placement": "Scalar reward is placed at the last valid response token, then summed over response tokens before GRPO advantage normalization.",
+    "failure_policy": {
+      "parse_failure": "reward=0 and reason recorded",
+      "timeout": "reward=0, candidate rejected, timeout count incremented",
+      "sandbox_violation": "candidate rejected and run quarantined"
+    }
+  },
+  "grpo_execution_semantics": {
+    "grouping_key": "uid",
+    "grouping_key_policy": "Each prompt row receives a stable uid before rollout repetition; GRPO groups are defined by uid, not by physical row order after balancing.",
+    "response_mask_required": true,
+    "reward_placement": "scalar_score_at_last_valid_response_token",
+    "advantage_normalization": {
+      "config_override": "algorithm.norm_adv_by_std_in_grpo=True",
+      "required_record": "Record the standard-deviation convention and singleton/all-equal group handling used by the pinned veRL revision."
+    },
+    "loss_aggregation": {
+      "config_override": "actor_rollout_ref.actor.loss_agg_mode=token-mean",
+      "required_record": "Record whether token-mean, sequence-token-sum, sequence-token-mean, or sequence-token-sum-normalized aggregation was used."
+    },
+    "kl_convention": {
+      "algorithm_use_kl_in_reward": false,
+      "actor_use_kl_loss": true,
+      "kl_loss_type": "low_var_kl",
+      "required_record": "Record whether KL was applied as actor loss or as an in-reward penalty, with coefficient and reference-policy setup."
+    }
+  },
+  "verl_command_template": {
+    "entrypoint": "python3 -m verl.trainer.main_ppo",
+    "required_revision_check": "Use the pinned veRL and verl-recipe revisions in book/_metadata/source_basis.json before execution.",
+    "config_overrides": [
+      "algorithm.adv_estimator=grpo",
+      "algorithm.norm_adv_by_std_in_grpo=True",
+      "algorithm.use_kl_in_reward=False",
+      "data.train_files=experiments/r1_rl_verl_practitioner/mini_r1_prompts.jsonl",
+      "data.val_files=experiments/r1_rl_verl_practitioner/mini_r1_prompts.jsonl",
+      "actor_rollout_ref.rollout.name=vllm",
+      "actor_rollout_ref.rollout.n=4",
+      "actor_rollout_ref.actor.ppo_mini_batch_size=4",
+      "actor_rollout_ref.actor.loss_agg_mode=token-mean",
+      "actor_rollout_ref.actor.use_kl_loss=True",
+      "actor_rollout_ref.actor.kl_loss_coef=0.001",
+      "actor_rollout_ref.actor.kl_loss_type=low_var_kl",
+      "trainer.project_name=deepseek-book-mini-r1",
+      "trainer.experiment_name=mini-r1-grpo",
+      "trainer.total_epochs=1",
+      "trainer.save_freq=1",
+      "trainer.test_freq=1",
+      "trainer.default_local_dir=experiments/r1_rl_verl_practitioner/runs/mini-r1-grpo/checkpoints"
+    ]
+  },
+  "observability": {
+    "required_logs": [
+      "reward_mean",
+      "reward_std",
+      "format_failure_rate",
+      "parse_failure_rate",
+      "response_length_mean",
+      "kl",
+      "kl_loss_type",
+      "entropy",
+      "advantage_mean",
+      "advantage_std",
+      "loss_agg_mode",
+      "grouping_key_uid_count",
+      "rollout_tokens_per_second",
+      "checkpoint_path"
+    ],
+    "restart_check": "Resume from the latest checkpoint and verify that step, optimizer state, tokenizer, and reward version match the pre-failure record."
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "initial_owner": "producer-warpgroup",
+  "events": [
+    {"operation": "issue", "actor": "producer-warpgroup", "work_id": "tile-7"},
+    {"operation": "commit", "actor": "producer-warpgroup"},
+    {"operation": "complete", "actor": "device-completion"},
+    {"operation": "wait", "actor": "producer-warpgroup"},
+    {"operation": "publish", "actor": "producer-warpgroup", "publication_id": "ready-7"},
+    {"operation": "transfer", "actor": "producer-warpgroup", "new_owner": "consumer-warpgroup"}
+  ]
+}

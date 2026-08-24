@@ -1,0 +1,32 @@
+{
+  "context": {
+    "limit": 1000000,
+    "input": 920000,
+    "completion": 60000,
+    "slack": 20000
+  },
+  "usage": {
+    "prompt": 10000,
+    "cache_hit": 8000,
+    "cache_miss": 2000,
+    "completion": 1200
+  },
+  "resource_weights": {
+    "cache_hit": 1.0,
+    "cache_miss": 10.0,
+    "completion": 5.0
+  },
+  "heterogeneous_cache": {
+    "csa_compressed_blocks": 100,
+    "hca_compressed_blocks": 50,
+    "csa_indexer_entries": 100,
+    "sliding_window_tokens": 256,
+    "uncompressed_tail_tokens": 15,
+    "compression_block_tokens": 16
+  },
+  "speculative": {
+    "committed_prefix": ["P"],
+    "draft": ["a", "b", "c"],
+    "target": ["a", "b", "x"]
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "shuffle": {
+    "producer_count": 4,
+    "destination_count": 3,
+    "destination": 2,
+    "outputs": [
+      {"producer": 0, "destination": 2, "runtime_id": "producer-0-winner", "path": "/data/shuffle/p0/d2.parquet", "attached": true},
+      {"producer": 1, "destination": 2, "runtime_id": "producer-1-winner", "path": "/data/shuffle/p1/d2.parquet", "attached": true},
+      {"producer": 2, "destination": 2, "runtime_id": "producer-2-winner", "path": "/data/shuffle/p2/d2.parquet", "attached": true},
+      {"producer": 3, "destination": 2, "runtime_id": "producer-3-winner", "path": "/data/shuffle/p3/d2.parquet", "attached": true}
+    ]
+  },
+  "attempts": [
+    {
+      "job_id": "job-prices",
+      "task_id": "partition-2",
+      "scheduler_epoch": 4,
+      "retry": 0,
+      "runtime_id": "runtime-failed",
+      "staging_path": "/data/staging/job-prices/partition-2/e4-r0-runtime-failed",
+      "state": "failed",
+      "completion_order": 1
+    },
+    {
+      "job_id": "job-prices",
+      "task_id": "partition-2",
+      "scheduler_epoch": 5,
+      "retry": 1,
+      "runtime_id": "runtime-primary",
+      "staging_path": "/data/staging/job-prices/partition-2/e5-r1-runtime-primary",
+      "state": "running"
+    },
+    {
+      "job_id": "job-prices",
+      "task_id": "partition-2",
+      "scheduler_epoch": 5,
+      "retry": 1,
+      "runtime_id": "runtime-speculative",
+      "staging_path": "/data/staging/job-prices/partition-2/e5-r1-runtime-speculative",
+      "state": "succeeded",
+      "completion_order": 2,
+      "final_path": "/data/final/job-prices/partition-2",
+      "files": ["part-00002.parquet"]
+    }
+  ]
+}

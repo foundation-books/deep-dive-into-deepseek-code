@@ -1,0 +1,713 @@
+{
+  "version": 1,
+  "statuses": [
+    "direct",
+    "shared",
+    "intentional-none",
+    "planned"
+  ],
+  "chapters": [
+    {
+      "printed": "1",
+      "chapter": "chapter_preliminaries_for_the_deepseek_book",
+      "title": "DeepSeek Orientation: Requests, Execution, and Technology Lineage",
+      "status": "direct",
+      "path": "chapter_preliminaries_for_the_deepseek_book",
+      "command": "python3 chapter_preliminaries_for_the_deepseek_book/test_decoding_logits_checkpoint.py",
+      "reader_link": "1.3 and 1.10 exercise 3",
+      "concepts": ["temperature-scaled softmax", "greedy decoding"],
+      "limitations": ["The authored three-token fixture is arithmetic, not a tokenizer or model inference run."],
+      "artifacts": [
+        "README.md",
+        "decoding_logits_checkpoint.py",
+        "test_decoding_logits_checkpoint.py"
+      ]
+    },
+    {
+      "printed": "2",
+      "chapter": "chapter_inference_cost_model",
+      "title": "Transformer Inference Cost and Measurement Foundations",
+      "status": "direct",
+      "path": "chapter_inference_cost_model",
+      "command": "python3 chapter_inference_cost_model/test_inference_cost_reference.py",
+      "reader_link": "2.5 and 2.12 exercise 2",
+      "concepts": ["KV-cache bytes", "attention score domains", "V3 cache-width comparison"],
+      "limitations": ["Shape and storage accounting does not predict latency or throughput."],
+      "artifacts": [
+        "README.md",
+        "inference_cost_starter.py",
+        "inference_cost_reference.py",
+        "inference_cost_solution.py",
+        "inference_cost_checkpoint.py",
+        "kv_cache_ledger_checkpoint.py",
+        "test_inference_cost_reference.py",
+        "fixtures/v3_cache_case.json"
+      ]
+    },
+    {
+      "printed": "3",
+      "chapter": "chapter_deepseekmoe_sparse_computation",
+      "title": "DeepSeekMoE and Sparse Computation",
+      "status": "direct",
+      "path": "chapter_deepseekmoe_sparse_computation",
+      "command": "python3 chapter_deepseekmoe_sparse_computation/test_moe_routing_capacity.py",
+      "reader_link": "3.5",
+      "concepts": ["top-k routing", "capacity overflow", "expert load"],
+      "limitations": ["The CPU lab does not emulate distributed expert execution."],
+      "artifacts": ["README.md", "moe_routing_capacity_checkpoint.py", "moe_routing_capacity_solution.py", "test_moe_routing_capacity.py"]
+    },
+    {
+      "printed": "4",
+      "chapter": "chapter_multi_head_latent_attention",
+      "title": "Multi-Head Latent Attention",
+      "status": "direct",
+      "path": "chapter_multi_head_latent_attention",
+      "command": "python3 chapter_multi_head_latent_attention/test_mla_cache_accounting.py",
+      "reader_link": "4.4 and 4.5",
+      "concepts": ["latent cache accounting", "MHA versus MLA storage", "NoPE/RoPE score split"],
+      "limitations": ["The lab does not implement the complete MLA projection or a production RoPE layout."],
+      "artifacts": [
+        "README.md",
+        "mla_cache_accounting_starter.py",
+        "mla_cache_accounting_solution.py",
+        "mla_v3_cache_checkpoint.py",
+        "nope_rope_score_checkpoint.py",
+        "test_mla_cache_accounting.py"
+      ]
+    },
+    {
+      "printed": "5",
+      "chapter": "chapter_deepseek_v3_architecture",
+      "title": "DeepSeek-V3 Architecture",
+      "status": "direct",
+      "path": "chapter_deepseek_v3_architecture",
+      "command": "python3 chapter_deepseek_v3_architecture/test_v3_shape_ledger.py",
+      "reader_link": "5.9 and 5.11",
+      "concepts": ["configuration aliases", "MLA cache width", "dense/MoE layer boundary", "MTP boundary"],
+      "limitations": ["The ledger validates shapes and roles; it does not load weights or run inference."],
+      "artifacts": [
+        "README.md",
+        "v3_shape_ledger_starter.py",
+        "v3_shape_ledger_reference.py",
+        "v3_shape_ledger_solution.py",
+        "v3_shape_ledger_checkpoint.py",
+        "v3_parameter_ledger_checkpoint.py",
+        "test_v3_shape_ledger.py",
+        "fixtures/v3_shape_config.json"
+      ]
+    },
+    {
+      "printed": "6",
+      "chapter": "chapter_deepseek_v3_pretraining",
+      "title": "DeepSeek-V3 Pretraining",
+      "status": "direct",
+      "path": "chapter_deepseek_v3_pretraining",
+      "command": "python3 chapter_deepseek_v3_pretraining/test_training_state_ledger.py",
+      "reader_link": "6.4 and 6.13 exercise 9",
+      "concepts": ["training-state ledger", "optimizer sharding", "recoverable checkpoint fields"],
+      "limitations": ["The logical CPU ledger does not reconstruct V3's private optimizer, sharding, allocator peak, checkpoint format, or recovery history."],
+      "artifacts": [
+        "README.md",
+        "training_state_ledger_starter.py",
+        "training_state_ledger_reference.py",
+        "training_state_ledger_solution.py",
+        "training_state_ledger_checkpoint.py",
+        "test_training_state_ledger.py",
+        "fixtures/training_state_case.json"
+      ]
+    },
+    {
+      "printed": "7",
+      "chapter": "chapter_deepseek_v3_post_training",
+      "title": "DeepSeek-V3 Post-Training",
+      "status": "direct",
+      "path": "chapter_deepseek_v3_post_training",
+      "command": "python3 -m unittest discover -s chapter_deepseek_v3_post_training",
+      "reader_link": "7.3, 7.4, and exercises 3 and 8",
+      "concepts": [
+        "packed-sample attention and loss masks",
+        "expert selection",
+        "customization parameter ledger"
+      ],
+      "limitations": [
+        "The checkpoints reconstruct disclosed mechanics and accounting invariants; they are not V3 training, quality, memory, or throughput benchmarks."
+      ],
+      "artifacts": [
+        "README.md",
+        "packed_sft_checkpoint.py",
+        "packed_sft_printed_checkpoint.py",
+        "test_packed_sft_checkpoint.py",
+        "sparse_customization_starter.py",
+        "sparse_customization_checkpoint.py",
+        "sparse_customization_printed_checkpoint.py",
+        "sparse_customization_solution.py",
+        "test_sparse_customization_checkpoint.py"
+      ]
+    },
+    {
+      "printed": "8",
+      "chapter": "chapter_r1_zero_pure_rl_reasoning",
+      "title": "R1-Zero and Pure RL Reasoning",
+      "status": "direct",
+      "path": "chapter_r1_zero_pure_rl_reasoning",
+      "command": "python3 chapter_r1_zero_pure_rl_reasoning/test_grpo_advantage_checkpoint.py",
+      "reader_link": "8.4",
+      "concepts": ["group-relative advantage normalization"],
+      "limitations": ["The checkpoint is arithmetic, not a reconstruction of the private trainer."],
+      "artifacts": [
+        "README.md",
+        "grpo_advantage_starter.py",
+        "grpo_advantage_checkpoint.py",
+        "grpo_advantage_solution.py",
+        "test_grpo_advantage_checkpoint.py",
+        "toy_reward_and_grpo.py"
+      ]
+    },
+    {
+      "printed": "9",
+      "chapter": "chapter_deepseek_r1",
+      "title": "DeepSeek-R1",
+      "status": "direct",
+      "path": "chapter_deepseek_r1",
+      "command": "python3 chapter_deepseek_r1/test_mini_r1_reward.py",
+      "reader_link": "9.7 and 9.12 exercise 3",
+      "concepts": ["reward adapter", "veRL execution contract"],
+      "limitations": ["The public record is a dry-run contract, not a completed R1 training reproduction."],
+      "artifacts": [
+        "README.md",
+        "mini_r1_prompts.jsonl",
+        "mini_r1_reward.py",
+        "mini_r1_reward_checkpoint.py",
+        "mini_r1_verl_record.example.json",
+        "test_mini_r1_reward.py"
+      ]
+    },
+    {
+      "printed": "10",
+      "chapter": "chapter_deepseek_math_and_prover",
+      "title": "DeepSeek Math and Prover",
+      "status": "direct",
+      "path": "chapter_deepseek_math_and_prover",
+      "command": "python3 chapter_deepseek_math_and_prover/test_math_prover_reference.py",
+      "reader_link": "10.4 and 10.14 exercise 6",
+      "concepts": ["exact-answer scoring", "typed proof-check records", "tool-optional Lean verification"],
+      "limitations": ["A passing Lean fixture proves its formal statement under the local environment; it does not establish formalization fidelity or benchmark performance."],
+      "artifacts": [
+        "README.md",
+        "math_prover_starter.py",
+        "math_prover_reference.py",
+        "math_prover_solution.py",
+        "math_prover_checkpoint.py",
+        "test_math_prover_reference.py",
+        "fixtures/math_prover_case.json",
+        "fixtures/percentage_difference.lean"
+      ]
+    },
+    {
+      "printed": "11",
+      "chapter": "chapter_deepseek_v3_2_sparse_long_context",
+      "title": "DeepSeek-V3.2 and Sparse Long Context",
+      "status": "direct",
+      "path": "chapter_deepseek_v3_2_sparse_long_context",
+      "command": "python3 chapter_deepseek_v3_2_sparse_long_context/test_sparse_attention_reference.py",
+      "reader_link": "11.3 and 11.12 exercise 3",
+      "concepts": ["causal index-score selection", "deterministic top-k", "exact local window", "sparse-union accounting"],
+      "limitations": ["The fixture supplies index scores and does not load a model, implement the learned DSA indexer, run sparse kernels, measure latency, or establish retrieval quality."],
+      "artifacts": [
+        "README.md",
+        "sparse_attention_starter.py",
+        "sparse_attention_reference.py",
+        "sparse_attention_solution.py",
+        "sparse_attention_checkpoint.py",
+        "test_sparse_attention_reference.py",
+        "fixtures/sparse_attention_case.json"
+      ]
+    },
+    {
+      "printed": "12",
+      "chapter": "chapter_deepseek_v4",
+      "title": "DeepSeek-V4 Architecture",
+      "status": "direct",
+      "path": "chapter_deepseek_v4",
+      "command": "python3 chapter_deepseek_v4/test_v4_sinkhorn_checkpoint.py",
+      "reader_link": "12.5",
+      "concepts": ["finite Sinkhorn normalization", "exact row and column residuals"],
+      "limitations": ["The exact 2-by-2 trace does not load V4 weights, execute a kernel, test finite-precision stability, or reproduce the full V4 architecture."],
+      "artifacts": [
+        "README.md",
+        "v4_sinkhorn_checkpoint.py",
+        "test_v4_sinkhorn_checkpoint.py"
+      ]
+    },
+    {
+      "printed": "13",
+      "chapter": "chapter_deepseek_v4_training",
+      "title": "DeepSeek-V4 Training",
+      "status": "direct",
+      "path": "chapter_deepseek_v4_training",
+      "command": "python3 chapter_deepseek_v4_training/test_muon_channel_checkpoint.py",
+      "reader_link": "13.4 and 13.10 exercise 4",
+      "concepts": ["hybrid Newton--Schulz singular-channel schedule", "shape-scaled update RMS"],
+      "limitations": ["The authored rectangular trace is arithmetic, not a training optimizer or kernel benchmark."],
+      "artifacts": [
+        "README.md",
+        "muon_channel_checkpoint.py",
+        "test_muon_channel_checkpoint.py"
+      ]
+    },
+    {
+      "printed": "14",
+      "chapter": "chapter_deepseek_v4_agent_interfaces_and_execution",
+      "title": "DeepSeek-V4 Agent Interfaces and DeepSeek Harness",
+      "status": "direct",
+      "path": "chapter_deepseek_v4_agent_interfaces_and_execution",
+      "command": "python3 chapter_deepseek_v4_agent_interfaces_and_execution/test_ordered_tool_results_checkpoint.py",
+      "reader_link": "14.4 and 14.8",
+      "concepts": ["model-native tool protocol", "ordered durable tool outcomes", "guarded edit outcomes", "reasoning-effort evaluation"],
+      "limitations": ["The authored ledger checks ordering and guarded outcome states; it does not import or execute DSH, invoke tools or a model, reproduce concurrency, or benchmark performance."],
+      "artifacts": [
+        "README.md",
+        "ordered_tool_results_checkpoint.py",
+        "test_ordered_tool_results_checkpoint.py"
+      ]
+    },
+    {
+      "printed": "15",
+      "chapter": "chapter_engram_conditional_memory",
+      "title": "Engram and Conditional Memory",
+      "status": "direct",
+      "path": "chapter_engram_conditional_memory",
+      "command": "python3 chapter_engram_conditional_memory/test_engram_lookup_reference.py",
+      "reader_link": "15.3 and 15.7 exercises 3 and 4",
+      "concepts": ["fixed-width canonical suffixes", "multiplicative-XOR lookup", "collision accounting", "shared value projection", "contextual gating"],
+      "limitations": ["The fixture does not train an Engram layer, reproduce learned memory rows, model host-offload latency, or establish benchmark quality."],
+      "artifacts": [
+        "README.md",
+        "engram_lookup_starter.py",
+        "engram_lookup_reference.py",
+        "engram_lookup_solution.py",
+        "engram_lookup_checkpoint.py",
+        "engram_address_checkpoint.py",
+        "engram_branch_gate_checkpoint.py",
+        "test_engram_lookup_reference.py",
+        "fixtures/engram_lookup_case.json"
+      ]
+    },
+    {
+      "printed": "16",
+      "chapter": "chapter_deepseek_coder",
+      "title": "DeepSeek Coder",
+      "status": "direct",
+      "path": "chapter_deepseek_coder",
+      "command": "python3 chapter_deepseek_coder/test_boolcfg_patch_reference.py",
+      "reader_link": "16.6 and 16.8 exercise 8",
+      "concepts": ["safe patch reconstruction and behavioral checking"],
+      "limitations": ["The in-memory authored fixture is not a general sandbox, model sampler, or software-engineering benchmark."],
+      "artifacts": [
+        "README.md",
+        "boolcfg_patch_starter.py",
+        "boolcfg_patch_reference.py",
+        "boolcfg_patch_solution.py",
+        "boolcfg_patch_checkpoint.py",
+        "test_boolcfg_patch_reference.py",
+        "fixtures/boolcfg_patch_case.json"
+      ]
+    },
+    {
+      "printed": "17",
+      "chapter": "chapter_multimodal_deepseek_vl_and_janus",
+      "title": "Multimodal Understanding and Generation: DeepSeek-VL and Janus",
+      "status": "direct",
+      "path": "chapter_multimodal_deepseek_vl_and_janus",
+      "command": "python3 chapter_multimodal_deepseek_vl_and_janus/test_multimodal_record_reference.py",
+      "reader_link": "17.1, 17.2, and 17.11 exercise 10",
+      "concepts": ["one canonical multimodal record with typed understanding and generation specializations"],
+      "limitations": ["The authored record fixture does not run a VL or Janus model, define a universal visual-token count, establish generation quality, or reproduce the NVIDIA device campaign."],
+      "artifacts": [
+        "README.md",
+        "multimodal_record_starter.py",
+        "multimodal_record_reference.py",
+        "multimodal_record_solution.py",
+        "multimodal_record_checkpoint.py",
+        "test_multimodal_record_reference.py",
+        "fixtures/multimodal_record_case.json"
+      ]
+    },
+    {
+      "printed": "18",
+      "chapter": "chapter_deepseek_ocr_document_compression",
+      "title": "DeepSeek-OCR and Document Compression",
+      "status": "direct",
+      "path": "chapter_deepseek_ocr_document_compression",
+      "command": "python3 chapter_deepseek_ocr_document_compression/test_ocr_compression_reference.py",
+      "reader_link": "18.4 and 18.6 exercise 4",
+      "concepts": ["view geometry", "patch positions", "compressed visual features", "runtime prompt counters"],
+      "limitations": ["The geometry ledger does not run an OCR model, reproduce image transforms, score documents, or equate runtime replacement tokens with paper-level features."],
+      "artifacts": [
+        "README.md",
+        "ocr_compression_starter.py",
+        "ocr_compression_reference.py",
+        "ocr_compression_solution.py",
+        "ocr_compression_checkpoint.py",
+        "test_ocr_compression_reference.py",
+        "fixtures/ocr_compression_case.json"
+      ]
+    },
+    {
+      "printed": "19",
+      "chapter": "chapter_systems_foundations",
+      "title": "Systems Foundations",
+      "status": "direct",
+      "path": "chapter_systems_foundations",
+      "command": "python3 chapter_systems_foundations/test_execution_state_reference.py",
+      "reader_link": "19.14 exercise 8",
+      "concepts": ["asynchronous issue and commit", "completion and wait", "publication eligibility", "ownership transfer"],
+      "limitations": ["The state machine is not a CUDA simulator, memory model, graph runtime, distributed protocol, or performance measurement."],
+      "artifacts": [
+        "README.md",
+        "execution_state_starter.py",
+        "execution_state_reference.py",
+        "execution_state_solution.py",
+        "execution_state_checkpoint.py",
+        "test_execution_state_reference.py",
+        "fixtures/execution_state_case.json"
+      ]
+    },
+    {
+      "printed": "20",
+      "chapter": "chapter_serving_deepseek_models",
+      "title": "Serving DeepSeek Models",
+      "status": "direct",
+      "path": "chapter_serving_deepseek_models",
+      "command": "python3 chapter_serving_deepseek_models/test_serving_schedule_reference.py",
+      "reader_link": "20.13 exercise 6",
+      "concepts": ["chunked prefill", "decode events", "TTFT and inter-token tick accounting"],
+      "limitations": ["Logical ticks are scheduling records, not latency or throughput measurements."],
+      "artifacts": [
+        "README.md",
+        "serving_schedule_starter.py",
+        "serving_schedule_reference.py",
+        "serving_schedule_solution.py",
+        "serving_schedule_checkpoint.py",
+        "test_serving_schedule_reference.py",
+        "fixtures/two_request_schedule.json"
+      ]
+    },
+    {
+      "printed": "21",
+      "chapter": "chapter_deepseek_v4_runtime",
+      "title": "DeepSeek-V4 Runtime and Speculative Decoding",
+      "status": "shared",
+      "path": "chapter_deepseek_v4",
+      "command": "python3 chapter_deepseek_v4/test_v4_integration_reference.py",
+      "reader_link": "21.8 exercise 5",
+      "concepts": ["token and cache accounting", "heterogeneous cache inventory", "speculative prefix commit"],
+      "limitations": ["The record validator does not load V4 weights, execute CSA/HCA, reproduce a serving cache, preserve a stochastic target distribution, or establish speedup."],
+      "artifacts": [
+        "README.md",
+        "v4_integration_starter.py",
+        "v4_integration_reference.py",
+        "v4_integration_solution.py",
+        "v4_integration_checkpoint.py",
+        "test_v4_integration_reference.py",
+        "fixtures/v4_integration_case.json"
+      ]
+    },
+    {
+      "printed": "22",
+      "chapter": "chapter_flashmla",
+      "title": "FlashMLA",
+      "status": "direct",
+      "path": "chapter_flashmla",
+      "command": "python3 chapter_flashmla/test_split_kv_lse_reference.py",
+      "reader_link": "22.5",
+      "concepts": ["stable split-KV log-sum-exp combination"],
+      "limitations": ["The CPU reference is not a CUDA port or performance model."],
+      "artifacts": [
+        "README.md",
+        "split_kv_lse_starter.py",
+        "split_kv_lse_reference.py",
+        "split_kv_lse_solution.py",
+        "split_kv_lse_checkpoint.py",
+        "test_split_kv_lse_reference.py"
+      ]
+    },
+    {
+      "printed": "23",
+      "chapter": "chapter_deepgemm",
+      "title": "DeepGEMM",
+      "status": "direct",
+      "path": "chapter_deepgemm",
+      "command": "python3 chapter_deepgemm/test_gemm_quant_reference.py",
+      "reader_link": "23.13 exercise 3",
+      "concepts": ["transposed-B GEMM", "block-scale reconstruction", "numerical tolerance"],
+      "limitations": ["The standard-library oracle does not encode FP8/FP4 formats or select GPU kernels."],
+      "artifacts": [
+        "README.md",
+        "gemm_quant_starter.py",
+        "gemm_quant_reference.py",
+        "gemm_quant_solution.py",
+        "gemm_quant_checkpoint.py",
+        "test_gemm_quant_reference.py",
+        "fixtures/quantized_gemm_case.json"
+      ]
+    },
+    {
+      "printed": "24",
+      "chapter": "chapter_tilekernels_tilelang_kernel_surfaces",
+      "title": "TileKernels and TileLang Kernel Surfaces",
+      "status": "direct",
+      "path": "chapter_tilekernels_tilelang_kernel_surfaces",
+      "command": "python3 chapter_tilekernels_tilelang_kernel_surfaces/test_moe_route_map_reference.py",
+      "reader_link": "24.10 exercise 7",
+      "concepts": ["aligned expert-major mapping", "route-identity inverse maps", "weighted return to token order"],
+      "limitations": ["The CPU map oracle does not compile TileLang, inspect generated GPU code, run a kernel, emulate distributed communication, or measure performance."],
+      "artifacts": [
+        "README.md",
+        "moe_route_map_starter.py",
+        "moe_route_map_reference.py",
+        "moe_route_map_solution.py",
+        "moe_route_map_checkpoint.py",
+        "test_moe_route_map_reference.py",
+        "fixtures/moe_route_map_case.json"
+      ]
+    },
+    {
+      "printed": "25",
+      "chapter": "chapter_parallelism_taxonomy_for_deepseek",
+      "title": "Parallelism Taxonomy for DeepSeek",
+      "status": "direct",
+      "path": "chapter_parallelism_taxonomy_for_deepseek",
+      "command": "python3 chapter_parallelism_taxonomy_for_deepseek/test_parallelism_plan_reference.py",
+      "reader_link": "25.12 exercise 1",
+      "concepts": ["independent rank coordinates", "overlapping group ownership", "object sharding", "collective buffer-volume accounting"],
+      "limitations": ["The teaching plan is not a production topology; its logical buffer volumes are not physical network traffic, latency, or overlap measurements."],
+      "artifacts": [
+        "README.md",
+        "parallelism_plan_starter.py",
+        "parallelism_plan_reference.py",
+        "parallelism_plan_solution.py",
+        "parallelism_plan_checkpoint.py",
+        "test_parallelism_plan_reference.py",
+        "fixtures/parallelism_plan_case.json"
+      ]
+    },
+    {
+      "printed": "26",
+      "chapter": "chapter_deepep",
+      "title": "DeepEP",
+      "status": "direct",
+      "path": "chapter_deepep",
+      "command": "python3 chapter_deepep/test_dispatch_combine_reference.py",
+      "reader_link": "26.2",
+      "concepts": ["destination deduplication", "route-preserving dispatch and combine"],
+      "limitations": ["The CPU reference is not a transport emulator or performance model."],
+      "artifacts": [
+        "README.md",
+        "dispatch_combine_starter.py",
+        "dispatch_combine_reference.py",
+        "dispatch_combine_solution.py",
+        "dispatch_combine_checkpoint.py",
+        "test_dispatch_combine_reference.py"
+      ]
+    },
+    {
+      "printed": "27",
+      "chapter": "chapter_mega_moe",
+      "title": "Mega MoE: Fused Expert-Parallel Execution",
+      "status": "direct",
+      "path": "chapter_mega_moe",
+      "command": "python3 chapter_mega_moe/test_mega_moe_reference.py",
+      "reader_link": "27.11 exercise 10",
+      "concepts": ["modular/fused output equivalence", "route-indexed contributions", "pool reuse", "barrier generations"],
+      "limitations": ["The dependency-free CPU fixture checks logical ownership and completion invariants; it does not emulate symmetric GPU memory, quantization, NVLink, or an SM100 kernel."],
+      "artifacts": [
+        "README.md",
+        "mega_moe_reference.py",
+        "test_mega_moe_reference.py"
+      ]
+    },
+    {
+      "printed": "28",
+      "chapter": "chapter_eplb",
+      "title": "EPLB",
+      "status": "direct",
+      "path": "chapter_eplb",
+      "command": "python3 chapter_eplb/test_eplb_placement_reference.py",
+      "reader_link": "28.12 exercise 1",
+      "concepts": ["redundant-expert allocation", "balanced packing", "placement inverse maps"],
+      "limitations": ["Modeled load splitting and greedy packing are not runtime migration or throughput results."],
+      "artifacts": [
+        "README.md",
+        "eplb_placement_starter.py",
+        "eplb_placement_reference.py",
+        "eplb_placement_solution.py",
+        "eplb_placement_checkpoint.py",
+        "test_eplb_placement_reference.py",
+        "fixtures/placement_case.json"
+      ]
+    },
+    {
+      "printed": "29",
+      "chapter": "chapter_dualpipe",
+      "title": "DualPipe",
+      "status": "direct",
+      "path": "chapter_dualpipe",
+      "command": "python3 chapter_dualpipe/test_dualpipe_schedule_reference.py",
+      "reader_link": "29.12 exercise 1",
+      "concepts": ["schedule dependencies", "bubble accounting", "live activation state"],
+      "limitations": ["The checker validates abstract schedule cells, not communication or GPU overlap."],
+      "artifacts": [
+        "README.md",
+        "dualpipe_schedule_starter.py",
+        "dualpipe_schedule_reference.py",
+        "dualpipe_schedule_solution.py",
+        "dualpipe_schedule_checkpoint.py",
+        "test_dualpipe_schedule_reference.py",
+        "fixtures/schedule_case.json"
+      ]
+    },
+    {
+      "printed": "30",
+      "chapter": "chapter_3fs",
+      "title": "3FS",
+      "status": "direct",
+      "path": "chapter_3fs",
+      "command": "python3 chapter_3fs/test_threefs_state_reference.py",
+      "reader_link": "30.15 exercise 6",
+      "concepts": ["chain-table, chain, and chunk versions", "idempotent update retry", "stale-state reactions", "USRBIO buffer ownership"],
+      "limitations": ["The state oracle does not run 3FS, model consensus or replication, perform RDMA, reproduce USRBIO, or establish deployment correctness or performance."],
+      "artifacts": [
+        "README.md",
+        "threefs_state_starter.py",
+        "threefs_state_reference.py",
+        "threefs_state_solution.py",
+        "threefs_state_checkpoint.py",
+        "test_threefs_state_reference.py",
+        "fixtures/threefs_state_case.json"
+      ]
+    },
+    {
+      "printed": "31",
+      "chapter": "chapter_smallpond",
+      "title": "smallpond: Distributed Dataframes, Tasks, and Dataset Publication",
+      "status": "direct",
+      "path": "chapter_smallpond",
+      "command": "python3 chapter_smallpond/test_smallpond_publication_reference.py",
+      "reader_link": "31.10 exercises 3 and 7",
+      "concepts": ["shuffle fanout", "destination-partition completeness", "retry and speculation identity", "first-success dataset attachment"],
+      "limitations": ["The deterministic planner and publication oracle does not run smallpond, Ray, DuckDB, Arrow, Polars, or 3FS; reproduce GraySort; model resource enforcement; or make arbitrary user side effects transactional."],
+      "artifacts": [
+        "README.md",
+        "smallpond_publication_starter.py",
+        "smallpond_publication_reference.py",
+        "smallpond_publication_solution.py",
+        "smallpond_publication_checkpoint.py",
+        "test_smallpond_publication_reference.py",
+        "fixtures/smallpond_publication_case.json"
+      ]
+    },
+    {
+      "printed": "32",
+      "chapter": "chapter_precision_quantization_numerical_correctness",
+      "title": "Precision, Quantization, and Numerical Correctness",
+      "status": "direct",
+      "path": "chapter_precision_quantization_numerical_correctness",
+      "command": "python3 chapter_precision_quantization_numerical_correctness/test_format_quant_reference.py",
+      "reader_link": "32.12 exercise 3",
+      "concepts": ["format-aware quantization and numerical error records"],
+      "limitations": ["The finite CPU code-point oracle does not reproduce every hardware special-value or rounding mode, run an FP4 kernel, establish an SM100 result, or define a dtype-wide tolerance."],
+      "artifacts": [
+        "README.md",
+        "format_quant_starter.py",
+        "format_quant_reference.py",
+        "format_quant_solution.py",
+        "format_quant_checkpoint.py",
+        "test_format_quant_reference.py",
+        "fixtures/format_quant_case.json"
+      ]
+    },
+    {
+      "printed": "33",
+      "chapter": "chapter_long_context_systems",
+      "title": "Long-Context Systems",
+      "status": "direct",
+      "path": "chapter_long_context_systems",
+      "command": "python3 chapter_long_context_systems/test_long_context_record_reference.py",
+      "reader_link": "33.11 exercise 4",
+      "concepts": ["long-context workload and cache-pressure records"],
+      "limitations": ["The deterministic AtlasLedger rows do not run a model or runtime and are not measurements of useful context, cache capacity, latency, or fairness."],
+      "artifacts": [
+        "README.md",
+        "long_context_record_starter.py",
+        "long_context_record_reference.py",
+        "long_context_record_solution.py",
+        "long_context_record_checkpoint.py",
+        "test_long_context_record_reference.py",
+        "fixtures/long_context_record_case.json"
+      ]
+    },
+    {
+      "printed": "34",
+      "chapter": "chapter_correctness_testing_for_deepseek_systems",
+      "title": "System Correctness, Oracles, and Replay",
+      "status": "direct",
+      "path": "chapter_correctness_testing_for_deepseek_systems",
+      "command": "python3 chapter_correctness_testing_for_deepseek_systems/test_correctness_replay_reference.py",
+      "reader_link": "34.9 exercise 6",
+      "concepts": ["exact and numerical oracles", "metadata checks", "stable replay records"],
+      "limitations": ["The framework checks declared observations; it does not prove refinement to production implementations."],
+      "artifacts": [
+        "README.md",
+        "correctness_replay_starter.py",
+        "correctness_replay_reference.py",
+        "correctness_replay_solution.py",
+        "correctness_replay_checkpoint.py",
+        "test_correctness_replay_reference.py",
+        "fixtures/replay_case.json"
+      ]
+    },
+    {
+      "printed": "35",
+      "chapter": "chapter_expert_nvidia_developer_track",
+      "title": "NVIDIA Kernels and Runtime Measurements",
+      "status": "direct",
+      "path": "chapter_expert_nvidia_developer_track",
+      "command": "python3 chapter_expert_nvidia_developer_track/test_expert_nvidia_developer_track.py",
+      "reader_link": "35.1 and 35.2",
+      "concepts": ["CUDA teaching kernel", "evidence capture and validation"],
+      "limitations": ["The released record is a teaching-kernel result, not a production-kernel result."],
+      "artifacts": ["README.md", "src/profiled_gemm.cu", "test_expert_nvidia_developer_track.py"]
+    },
+    {
+      "printed": "A",
+      "chapter": "chapter_evaluation_methodology",
+      "title": "Evaluation Harnesses and Protocol Design",
+      "status": "direct",
+      "path": "chapter_evaluation_methodology",
+      "command": "python3 chapter_evaluation_methodology/test_strict_boxed_answer_checkpoint.py",
+      "reader_link": "A.10",
+      "concepts": ["strict boxed-integer extraction"],
+      "limitations": ["The checkpoint is intentionally not a general TeX parser or complete benchmark harness."],
+      "artifacts": [
+        "README.md",
+        "strict_boxed_answer_starter.py",
+        "strict_boxed_answer_checkpoint.py",
+        "strict_boxed_answer_solution.py",
+        "test_strict_boxed_answer_checkpoint.py"
+      ]
+    },
+    {
+      "printed": "B",
+      "chapter": "chapter_deepseek_broader_lineage",
+      "title": "DeepSeek in the Broader Lineage",
+      "status": "intentional-none",
+      "path": null,
+      "command": null,
+      "reader_link": "B.8",
+      "concepts": ["historical and architectural comparison"],
+      "limitations": ["The appendix synthesizes lineage rather than specifying a runnable mechanism."],
+      "rationale": "Executable details belong to the cited mechanism chapters."
+    }
+  ]
+}

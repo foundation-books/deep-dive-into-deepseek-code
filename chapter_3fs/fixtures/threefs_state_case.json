@@ -1,0 +1,54 @@
+{
+  "initial_state": {
+    "chain_table_version": 12,
+    "chain_version": 7,
+    "chunk_version": 31
+  },
+  "update_sequence": [
+    {
+      "operation_id": "client-4/update-88",
+      "payload_digest": "sha256:payload-a",
+      "chain_table_version": 12,
+      "chain_version": 7,
+      "chunk_version": 31
+    },
+    {
+      "operation_id": "client-4/update-88",
+      "payload_digest": "sha256:payload-a",
+      "chain_table_version": 12,
+      "chain_version": 7,
+      "chunk_version": 31
+    }
+  ],
+  "independent_cases": [
+    {
+      "name": "stale-table",
+      "state": {"chain_table_version": 13, "chain_version": 7, "chunk_version": 31},
+      "request": {"operation_id": "op-table", "payload_digest": "sha256:t", "chain_table_version": 12, "chain_version": 7, "chunk_version": 31}
+    },
+    {
+      "name": "stale-chain",
+      "state": {"chain_table_version": 13, "chain_version": 8, "chunk_version": 31},
+      "request": {"operation_id": "op-chain", "payload_digest": "sha256:c", "chain_table_version": 13, "chain_version": 7, "chunk_version": 31}
+    },
+    {
+      "name": "stale-chunk",
+      "state": {"chain_table_version": 13, "chain_version": 8, "chunk_version": 32},
+      "request": {"operation_id": "op-chunk", "payload_digest": "sha256:v", "chain_table_version": 13, "chain_version": 8, "chunk_version": 31}
+    },
+    {
+      "name": "skipped-chunk",
+      "state": {"chain_table_version": 13, "chain_version": 8, "chunk_version": 32},
+      "request": {"operation_id": "op-skip", "payload_digest": "sha256:s", "chain_table_version": 13, "chain_version": 8, "chunk_version": 34}
+    }
+  ],
+  "usrbio_events": [
+    {"operation": "register", "buffer_id": "iov-0"},
+    {"operation": "submit", "buffer_id": "iov-0"},
+    {"operation": "complete", "buffer_id": "iov-0"},
+    {"operation": "reuse", "buffer_id": "iov-0"},
+    {"operation": "submit", "buffer_id": "iov-0"},
+    {"operation": "complete", "buffer_id": "iov-0"},
+    {"operation": "deregister", "buffer_id": "iov-0"}
+  ]
+}

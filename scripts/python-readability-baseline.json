@@ -1,0 +1,12 @@
+{
+  "branch_points": {},
+  "debt_ceiling": {
+    "branch_points": 0,
+    "file_lines": 0,
+    "function_lines": 0,
+    "nested_defs": 0
+  },
+  "file_lines": {},
+  "function_lines": {},
+  "nested_defs": {}
+}

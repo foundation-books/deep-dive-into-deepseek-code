@@ -1,0 +1,29 @@
+{
+  "run_id": "deepseek-experiments-dry-run",
+  "suite": "smoke",
+  "model": "/path/to/local/or/huggingface/model",
+  "quantized_model": "/path/to/local/or/huggingface/quantized-model",
+  "local_output_dir": "experiments/runs",
+  "source_checkout": "/workspace/deepseek-sources",
+  "devices": [
+    {
+      "label": "thor-a",
+      "host": "user@thor-a",
+      "python": "python3",
+      "remote_output_root": "/tmp/deepseek-book-experiments",
+      "prelude": "source /workspace/venvs/deepseek-book/bin/activate",
+      "env": {
+        "HF_HOME": "/data/huggingface"
+      }
+    },
+    {
+      "label": "thor-b",
+      "host": "user@thor-b",
+      "python": "python3",
+      "source_checkout": "/workspace/deepseek-open-source/FlashMLA",
+      "remote_output_root": "/tmp/deepseek-book-experiments",
+      "prelude": "",
+      "env": {}
+    }
+  ]
+}

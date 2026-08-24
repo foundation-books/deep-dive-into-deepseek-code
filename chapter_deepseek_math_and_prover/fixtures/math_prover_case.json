@@ -1,0 +1,46 @@
+{
+  "expected_answer": 10,
+  "responses": [
+    {"text": "Therefore, \\boxed{10}", "expected": "accepted"},
+    {"text": "Therefore, \\boxed{11}", "expected": "incorrect"},
+    {"text": "The first percentage is larger.", "expected": "error"}
+  ],
+  "proof_records": [
+    {
+      "name": "checker-complete",
+      "return_code": 0,
+      "complete": true,
+      "timed_out": false,
+      "errors": [],
+      "sorries": [],
+      "expected": "accepted"
+    },
+    {
+      "name": "unfinished-goal",
+      "return_code": 1,
+      "complete": false,
+      "timed_out": false,
+      "errors": ["unsolved goals"],
+      "sorries": [],
+      "expected": "failed"
+    },
+    {
+      "name": "sorry-present",
+      "return_code": 0,
+      "complete": false,
+      "timed_out": false,
+      "errors": [],
+      "sorries": ["declaration uses sorry"],
+      "expected": "incomplete"
+    },
+    {
+      "name": "timeout",
+      "return_code": null,
+      "complete": false,
+      "timed_out": true,
+      "errors": [],
+      "sorries": [],
+      "expected": "timeout"
+    }
+  ]
+}

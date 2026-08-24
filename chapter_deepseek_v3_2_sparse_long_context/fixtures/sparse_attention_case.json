@@ -1,0 +1,14 @@
+{
+  "top_k": 3,
+  "local_window": 2,
+  "queries": [
+    {
+      "query_position": 5,
+      "scores": [0.2, 0.9, 0.9, 0.1, 0.4, 0.8]
+    },
+    {
+      "query_position": 7,
+      "scores": [0.6, 0.1, 0.7, 0.2, 0.7, 0.3, 0.95, 0.5]
+    }
+  ]
+}

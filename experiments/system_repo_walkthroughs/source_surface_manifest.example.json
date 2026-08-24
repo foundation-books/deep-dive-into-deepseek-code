@@ -1,0 +1,292 @@
+{
+  "optional_validation_command": "python3 -B -m experiments.system_repo_walkthroughs.system_repo_walkthroughs validate --source-root <source-root>",
+  "record_id": "SYSTEM_REPO_WALKTHROUGHS_SOURCE_SURFACES_2026_06_30",
+  "schema": "system-repo-walkthroughs.v1",
+  "source_boundary": "Source-surface checklist for local checkouts recorded in the book metadata. Optional runtime bridges may be absent from a local mirror.",
+  "source_root_default": "Set DEEPSEEK_SOURCE_ROOT or pass --source-root; fallback is deepseek-open-source.",
+  "surfaces": [
+    {
+      "name": "FlashMLA",
+      "optional": false,
+      "printed_sections": "22.3-22.10",
+      "purpose": "MLA decode/prefill source, metadata reuse, sparse FP8 layout.",
+      "required_files": [
+        "FlashMLA/flash_mla/flash_mla_interface.py",
+        "FlashMLA/tests/ref.py",
+        "FlashMLA/tests/quant.py",
+        "FlashMLA/tests/test_flash_mla_dense_decoding.py",
+        "FlashMLA/tests/test_flash_mla_sparse_decoding.py",
+        "FlashMLA/tests/test_flash_mla_sparse_prefill.py",
+        "FlashMLA/benchmark/bench_flash_mla.py",
+        "FlashMLA/csrc/api/dense_decode.h",
+        "FlashMLA/csrc/api/sparse_decode.h"
+      ],
+      "required_patterns": [
+        {
+          "label": "metadata factory",
+          "path": "FlashMLA/flash_mla/flash_mla_interface.py",
+          "pattern": "def\\s+get_mla_metadata\\s*\\("
+        },
+        {
+          "label": "decode entrypoint",
+          "path": "FlashMLA/flash_mla/flash_mla_interface.py",
+          "pattern": "def\\s+flash_mla_with_kvcache\\s*\\("
+        },
+        {
+          "label": "sparse decode reference",
+          "path": "FlashMLA/tests/ref.py",
+          "pattern": "def\\s+ref_sparse_attn_decode\\s*\\("
+        },
+        {
+          "label": "FP8 cache quantizer",
+          "path": "FlashMLA/tests/quant.py",
+          "pattern": "def\\s+quantize_k_cache\\s*\\("
+        }
+      ]
+    },
+    {
+      "name": "DeepGEMM",
+      "optional": false,
+      "printed_sections": "23.6-23.9",
+      "purpose": "JIT GEMM, grouped MoE GEMM, MegaGEMM, and tolerance records.",
+      "required_files": [
+        "DeepGEMM/deep_gemm/__init__.py",
+        "DeepGEMM/csrc/apis/gemm.hpp",
+        "DeepGEMM/csrc/apis/layout.hpp",
+        "DeepGEMM/csrc/apis/mega.hpp",
+        "DeepGEMM/csrc/jit/compiler.hpp",
+        "DeepGEMM/csrc/jit_kernels/impls/runtime_utils.hpp",
+        "DeepGEMM/tests/test_bf16.py",
+        "DeepGEMM/tests/test_fp8_fp4.py",
+        "DeepGEMM/tests/test_mega_moe.py",
+        "DeepGEMM/deep_gemm/testing/numeric.py"
+      ],
+      "required_patterns": [
+        {
+          "label": "numeric diff helper",
+          "path": "DeepGEMM/deep_gemm/testing/numeric.py",
+          "pattern": "def\\s+calc_diff\\s*\\("
+        },
+        {
+          "label": "M-grouped FP8/FP4 coverage",
+          "path": "DeepGEMM/tests/test_fp8_fp4.py",
+          "pattern": "test_m_grouped_gemm_contiguous"
+        },
+        {
+          "label": "Mega MoE fused path",
+          "path": "DeepGEMM/tests/test_mega_moe.py",
+          "pattern": "(bf16_mega_moe|fp8_fp4_mega_moe)"
+        },
+        {
+          "label": "compiled dimension helper",
+          "path": "DeepGEMM/csrc/jit_kernels/impls/runtime_utils.hpp",
+          "pattern": "get_compiled_dim"
+        }
+      ]
+    },
+    {
+      "name": "DeepEP",
+      "optional": false,
+      "printed_sections": "26.4, 26.6, 26.9, 26.10",
+      "purpose": "Expert-parallel dispatch/combine buffers, events, and tests.",
+      "required_files": [
+        "DeepEP/deep_ep/__init__.py",
+        "DeepEP/deep_ep/buffers/elastic.py",
+        "DeepEP/deep_ep/utils/event.py",
+        "DeepEP/deep_ep/utils/refs.py",
+        "DeepEP/deep_ep/utils/math.py",
+        "DeepEP/deep_ep/utils/gate.py",
+        "DeepEP/tests/elastic/test_ep.py",
+        "DeepEP/csrc/elastic/buffer.hpp",
+        "DeepEP/csrc/kernels/elastic/dispatch.hpp",
+        "DeepEP/csrc/kernels/elastic/combine.hpp"
+      ],
+      "required_patterns": [
+        {
+          "label": "ElasticBuffer export",
+          "path": "DeepEP/deep_ep/__init__.py",
+          "pattern": "ElasticBuffer"
+        },
+        {
+          "label": "EPHandle export",
+          "path": "DeepEP/deep_ep/__init__.py",
+          "pattern": "EPHandle"
+        },
+        {
+          "label": "EventOverlap wrapper",
+          "path": "DeepEP/deep_ep/utils/event.py",
+          "pattern": "class\\s+EventOverlap"
+        },
+        {
+          "label": "elastic EP test dispatch call",
+          "path": "DeepEP/tests/elastic/test_ep.py",
+          "pattern": "\\.dispatch\\s*\\("
+        },
+        {
+          "label": "elastic EP test combine call",
+          "path": "DeepEP/tests/elastic/test_ep.py",
+          "pattern": "\\.combine\\s*\\("
+        }
+      ]
+    },
+    {
+      "name": "EPLB",
+      "optional": false,
+      "printed_sections": "28.4-28.10",
+      "purpose": "Static expert placement maps and dynamic LPLB redirection.",
+      "required_files": [
+        "EPLB/eplb.py",
+        "EPLB/README.md",
+        "LPLB/lplb/eplb.py",
+        "LPLB/lplb/planner.py",
+        "LPLB/csrc/plugin.cpp",
+        "LPLB/tests/test_solve.py",
+        "LPLB/tests/test_idx_processing.py"
+      ],
+      "required_patterns": [
+        {
+          "label": "static rebalance entrypoint",
+          "path": "EPLB/eplb.py",
+          "pattern": "def\\s+rebalance_experts\\s*\\("
+        },
+        {
+          "label": "replication helper",
+          "path": "EPLB/eplb.py",
+          "pattern": "def\\s+replicate_experts\\s*\\("
+        },
+        {
+          "label": "dynamic planner",
+          "path": "LPLB/lplb/planner.py",
+          "pattern": "class\\s+Planner"
+        },
+        {
+          "label": "linear-problem solve",
+          "path": "LPLB/lplb/planner.py",
+          "pattern": "def\\s+solve_probs\\s*\\("
+        },
+        {
+          "label": "runtime index mapper",
+          "path": "LPLB/csrc/plugin.cpp",
+          "pattern": "map_idx"
+        }
+      ]
+    },
+    {
+      "name": "DualPipe",
+      "optional": false,
+      "printed_sections": "29.5, 29.6, 29.10",
+      "purpose": "Bidirectional pipeline schedule and communication overlap.",
+      "required_files": [
+        "DualPipe/dualpipe/dualpipe.py",
+        "DualPipe/dualpipe/dualpipev.py",
+        "DualPipe/dualpipe/comm.py",
+        "DualPipe/dualpipe/utils.py",
+        "DualPipe/examples/example_dualpipe.py"
+      ],
+      "required_patterns": [
+        {
+          "label": "DualPipe class",
+          "path": "DualPipe/dualpipe/dualpipe.py",
+          "pattern": "class\\s+DualPipe"
+        },
+        {
+          "label": "training step",
+          "path": "DualPipe/dualpipe/dualpipe.py",
+          "pattern": "def\\s+step\\s*\\("
+        },
+        {
+          "label": "async receive helper",
+          "path": "DualPipe/dualpipe/comm.py",
+          "pattern": "def\\s+append_irecv\\s*\\("
+        },
+        {
+          "label": "async send helper",
+          "path": "DualPipe/dualpipe/comm.py",
+          "pattern": "def\\s+append_isend\\s*\\("
+        },
+        {
+          "label": "weight gradient queue",
+          "path": "DualPipe/dualpipe/utils.py",
+          "pattern": "class\\s+WeightGradStore"
+        }
+      ]
+    },
+    {
+      "name": "3FS",
+      "optional": false,
+      "printed_sections": "30.7, 30.9-30.11",
+      "purpose": "Storage API, USRBIO, fio plugin, and checkpoint/KV boundaries.",
+      "required_files": [
+        "3FS/src/lib/api/UsrbIo.md",
+        "3FS/src/lib/api/hf3fs_usrbio.h",
+        "3FS/src/lib/api/UsrbIo.cc",
+        "3FS/benchmarks/fio_usrbio/hf3fs_usrbio.cpp",
+        "3FS/benchmarks/fio_usrbio/README.md",
+        "3FS/benchmarks/storage_bench/StorageBench.cc",
+        "3FS/hf3fs_fuse/io.py"
+      ],
+      "required_patterns": [
+        {
+          "label": "registered file descriptor",
+          "path": "3FS/src/lib/api/hf3fs_usrbio.h",
+          "pattern": "hf3fs_reg_fd"
+        },
+        {
+          "label": "prepare IO",
+          "path": "3FS/src/lib/api/hf3fs_usrbio.h",
+          "pattern": "hf3fs_prep_io"
+        },
+        {
+          "label": "submit IOs",
+          "path": "3FS/src/lib/api/hf3fs_usrbio.h",
+          "pattern": "hf3fs_submit_ios"
+        },
+        {
+          "label": "wait for completions",
+          "path": "3FS/src/lib/api/hf3fs_usrbio.h",
+          "pattern": "hf3fs_wait_for_ios"
+        },
+        {
+          "label": "storage benchmark binary",
+          "path": "3FS/benchmarks/storage_bench/StorageBench.cc",
+          "pattern": "StorageBench"
+        }
+      ]
+    },
+    {
+      "name": "SGLang",
+      "optional": true,
+      "printed_sections": "20.5, 20.6, 20.10 and runtime bridges",
+      "purpose": "Optional serving-runtime bridges to kernels, EPLB, DeepEP, and 3FS.",
+      "required_files": [
+        "SGLang/python/sglang/srt/layers/attention/flashmla_backend.py",
+        "SGLang/python/sglang/srt/layers/deep_gemm_wrapper/configurer.py",
+        "SGLang/python/sglang/srt/eplb/expert_location.py",
+        "SGLang/python/sglang/srt/mem_cache/storage/hf3fs/storage_hf3fs.py",
+        "SGLang/python/sglang/srt/mem_cache/storage/hf3fs/hf3fs_client.py"
+      ],
+      "required_patterns": [
+        {
+          "label": "FlashMLA backend",
+          "path": "SGLang/python/sglang/srt/layers/attention/flashmla_backend.py",
+          "pattern": "FlashMLA"
+        },
+        {
+          "label": "DeepGEMM wrapper input",
+          "path": "SGLang/python/sglang/srt/layers/deep_gemm_wrapper/configurer.py",
+          "pattern": "DeepGemmRunnerInput"
+        },
+        {
+          "label": "EPLB initialization bridge",
+          "path": "SGLang/python/sglang/srt/eplb/expert_location.py",
+          "pattern": "init_by_eplb"
+        },
+        {
+          "label": "HF3FS config variable",
+          "path": "SGLang/python/sglang/srt/mem_cache/storage/hf3fs/storage_hf3fs.py",
+          "pattern": "SGLANG_HICACHE_HF3FS_CONFIG_PATH"
+        }
+      ]
+    }
+  ]
+}

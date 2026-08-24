@@ -1,0 +1,23 @@
+{
+  "model_family": "DeepSeek-OCR-2",
+  "views": [
+    {
+      "name": "local",
+      "count": 5,
+      "width": 768,
+      "height": 768,
+      "patch_size": 16,
+      "compression_stride": 4
+    },
+    {
+      "name": "global",
+      "count": 1,
+      "width": 1024,
+      "height": 1024,
+      "patch_size": 16,
+      "compression_stride": 4
+    }
+  ],
+  "runtime_replacement_tokens": 977,
+  "text_prompt_tokens": 24
+}

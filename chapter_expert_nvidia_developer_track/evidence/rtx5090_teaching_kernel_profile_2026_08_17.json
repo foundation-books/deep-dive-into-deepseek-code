@@ -1,0 +1,266 @@
+{
+  "schema_version": 1,
+  "record_id": "APP_NVIDIA_RTX5090_TEACHING_KERNEL_PROFILE_2026_08_17",
+  "status": "completed",
+  "evidence_class": "correctness_sanitizer_timing_system_trace_and_hardware_counter_packet",
+  "capture_window_utc": {
+    "base_capture_started": "2026-08-16T21:16:43.834798Z",
+    "nsight_systems_report_completed": "2026-08-16T21:19:01Z",
+    "nsight_compute_report_completed": "2026-08-16T21:20:40Z"
+  },
+  "environment": {
+    "gpu": "NVIDIA GeForce RTX 5090",
+    "gpu_memory_mib": 32607,
+    "compute_capability": "12.0",
+    "driver": "610.43.02",
+    "cuda_toolkit": "13.3 (V13.3.33)",
+    "nsight_compute": "2026.2.0.0",
+    "nsight_systems": "2026.1.3.243"
+  },
+  "controls": {
+    "shape": {
+      "m": 129,
+      "n": 131,
+      "k": 127
+    },
+    "seed": 17,
+    "requested_cuda_architecture": 120,
+    "block": [16, 16, 1],
+    "grid": [9, 9, 1],
+    "grid_blocks": 81,
+    "dynamic_shared_memory_bytes": 0,
+    "timing_warmup_iterations": 2,
+    "timing_iterations": 5,
+    "profile_warmup_iterations": 0,
+    "profile_iterations": 1,
+    "precision": "FP32 inputs and accumulation",
+    "oracle": "CPU double-precision accumulation followed by FP32 conversion"
+  },
+  "capture_composition": {
+    "base_manifest": {
+      "record_id": "NV-Track-1-teaching-kernel-2026-08-16T21:16:43.834798Z",
+      "status": "partial_failed_manifest",
+      "admission": "Only its passed build, correctness, sanitizer, and ordinary-timing stages are admitted.",
+      "failure": "The harness-selected ncu wrapper called sudo without an interactive terminal, so that ncu stage failed before profiler startup and the later nsys stage was gated. This was an orchestration failure, not an ERR_NVGPUCTRPERM result."
+    },
+    "supplemental_nsight_systems": {
+      "status": "passed",
+      "privilege": "ordinary user",
+      "binary_sha256": "2027cc5488b0b418b619f7b2d7cdd2bc631e99556cbbc4aa694234baf5987885",
+      "command": [
+        "nsys",
+        "profile",
+        "--trace=cuda,nvtx,osrt,nccl",
+        "--sample=none",
+        "--force-overwrite=true",
+        "--output",
+        "reports/teaching-kernel",
+        "build/profiled_gemm",
+        "--m",
+        "129",
+        "--n",
+        "131",
+        "--k",
+        "127",
+        "--seed",
+        "17",
+        "--kernel",
+        "both",
+        "--warmup",
+        "0",
+        "--iterations",
+        "1"
+      ]
+    },
+    "supplemental_nsight_compute": {
+      "status": "passed",
+      "privilege": "ncu alone ran through sudo after device-capability ACLs remained ineffective; the target binary and every other stage ran as the ordinary user",
+      "binary_sha256": "2027cc5488b0b418b619f7b2d7cdd2bc631e99556cbbc4aa694234baf5987885",
+      "command": [
+        "ncu",
+        "--target-processes",
+        "all",
+        "--section",
+        "SpeedOfLight",
+        "--section",
+        "LaunchStats",
+        "--section",
+        "Occupancy",
+        "--section",
+        "MemoryWorkloadAnalysis",
+        "--section",
+        "SchedulerStats",
+        "--section",
+        "WarpStateStats",
+        "--section",
+        "SpeedOfLight_RooflineChart",
+        "--section",
+        "SpeedOfLight_HierarchicalSingleRooflineChart",
+        "--force-overwrite",
+        "--export",
+        "reports/teaching-kernel",
+        "build/profiled_gemm",
+        "--m",
+        "129",
+        "--n",
+        "131",
+        "--k",
+        "127",
+        "--seed",
+        "17",
+        "--kernel",
+        "both",
+        "--warmup",
+        "0",
+        "--iterations",
+        "1"
+      ],
+      "replay_passes_per_kernel": 18
+    },
+    "review_rule": "The reviewed packet composes only passed base stages and supplemental profiler reports that target the same retained binary, source revision, shape, seed, and kernel pair. The partial base manifest is not represented as a completed harness manifest."
+  },
+  "gates": {
+    "build": "passed",
+    "correctness": "passed",
+    "memcheck": "passed with 0 errors",
+    "initcheck": "passed with 0 errors",
+    "racecheck": "passed with 0 errors and 0 warnings",
+    "synccheck": "passed with 0 errors",
+    "ordinary_timing": "passed",
+    "nsight_systems_supplement": "passed with both selected kernels and NVTX ranges retained; CPU context-switch tracing was unavailable and is excluded",
+    "nsight_compute_supplement": "passed with both selected kernels and 18 replay passes per kernel"
+  },
+  "correctness": [
+    {
+      "kernel": "naive",
+      "max_absolute_error": 0,
+      "max_relative_error": 0,
+      "finite_errors": true,
+      "correct": true
+    },
+    {
+      "kernel": "tiled",
+      "max_absolute_error": 0,
+      "max_relative_error": 0,
+      "finite_errors": true,
+      "correct": true
+    }
+  ],
+  "ordinary_timing": {
+    "method": "CUDA-event elapsed time over five iterations after two warmups",
+    "naive_ms": 0.00504320022,
+    "tiled_ms": 0.00343680009,
+    "naive_over_tiled_ratio": 1.467411571209543
+  },
+  "nsight_systems": {
+    "capture_iterations": 1,
+    "naive_kernel_time_ns": 4480,
+    "tiled_kernel_time_ns": 3040,
+    "naive_over_tiled_ratio": 1.473684210526316,
+    "trace_types": ["cuda", "nvtx", "osrt", "nccl"],
+    "status": "native report and CSV summary retained",
+    "exclusion": "CPU context-switch tracing was disabled by the host configuration; no CPU-scheduling claim is admitted."
+  },
+  "nsight_compute": {
+    "status": "captured",
+    "capture_iterations": 1,
+    "requested_sections": [
+      "SpeedOfLight",
+      "LaunchStats",
+      "Occupancy",
+      "MemoryWorkloadAnalysis",
+      "SchedulerStats",
+      "WarpStateStats",
+      "SpeedOfLight_RooflineChart",
+      "SpeedOfLight_HierarchicalSingleRooflineChart"
+    ],
+    "common_launch": {
+      "blocks": 81,
+      "sms": 170,
+      "waves_per_sm": 0.08,
+      "threads_per_block": 256,
+      "theoretical_occupancy_pct": 100
+    },
+    "kernel_observations": [
+      {
+        "kernel": "naive",
+        "profile_context_duration_us": 9.28,
+        "achieved_occupancy_pct": 15.078063,
+        "achieved_active_warps_per_sm": 7.23747,
+        "compute_sm_throughput_pct": 7.964037,
+        "memory_throughput_pct": 7.964037,
+        "dram_throughput_pct": 0.838147,
+        "dram_throughput_gbytes_per_second": 14.731034,
+        "l1_tex_throughput_pct": 20.353447,
+        "l2_throughput_pct": 3.79503,
+        "active_warps_per_scheduler": 1.995581,
+        "eligible_warps_per_scheduler": 0.088083,
+        "issued_warps_per_scheduler": 0.07,
+        "cycles_with_no_eligible_warp_pct": 92.800271,
+        "long_scoreboard_stall_cycles_per_issued_instruction": 19.967735,
+        "long_scoreboard_share_of_warp_cycles_pct": 72.04,
+        "tool_reported_rounded_fp32_peak_fraction": "close to 0%"
+      },
+      {
+        "kernel": "tiled",
+        "profile_context_duration_us": 6.144,
+        "achieved_occupancy_pct": 16.637978,
+        "achieved_active_warps_per_sm": 7.986229,
+        "compute_sm_throughput_pct": 10.138653,
+        "memory_throughput_pct": 10.138653,
+        "dram_throughput_pct": 1.282845,
+        "dram_throughput_gbytes_per_second": 22.458333,
+        "l1_tex_throughput_pct": 26.578742,
+        "l2_throughput_pct": 4.669117,
+        "active_warps_per_scheduler": 2.097535,
+        "eligible_warps_per_scheduler": 0.115167,
+        "issued_warps_per_scheduler": 0.09,
+        "cycles_with_no_eligible_warp_pct": 91.414624,
+        "long_scoreboard_stall_cycles_per_issued_instruction": 13.589024,
+        "long_scoreboard_share_of_warp_cycles_pct": 55.62,
+        "tool_reported_rounded_fp32_peak_fraction": "close to 1%"
+      }
+    ],
+    "profiler_findings": [
+      "Nsight Compute flagged launch underfill for both kernels: the 81-block grid was smaller than the 170-SM device and represented 0.08 waves per SM.",
+      "The tiled launch had higher achieved occupancy, SM throughput, DRAM throughput, and eligible-warps-per-scheduler at this one shape.",
+      "The overview roofline rule rounded the naive and tiled FP32 peak fractions to close to 0% and close to 1%, respectively.",
+      "Optional PC-sampling metrics were absent, so the aggregate warp-state counters do not identify source-line stall locations."
+    ],
+    "evidence_effect": "The counter blocker is closed for this RTX 5090 teaching fixture. The packet supports a tiny-grid launch-underfill observation and exact per-kernel counter values, but not a device-wide roofline, a production-kernel bottleneck, or a causal attribution of the ordinary timing difference."
+  },
+  "raw_artifact_sha256": {
+    "partial_base_manifest": "d264ee9b546db70cf41f808af4dce1fac655ce2fc1522d0a8c967a9d68976615",
+    "retained_binary": "2027cc5488b0b418b619f7b2d7cdd2bc631e99556cbbc4aa694234baf5987885",
+    "correctness_jsonl": "c256bb450da962ad859a9178a13d4790298ec8c992fe4521b4c99cb53284566a",
+    "timing_jsonl": "a893e5eef74affa867e87f3a90170fe4107d6a67fbacb59de2637f02b8ff1631",
+    "memcheck_report": "a9d061cee538182f762e132abeea7bac7bddb844338f25751bbbb043f242c425",
+    "initcheck_report": "a9d061cee538182f762e132abeea7bac7bddb844338f25751bbbb043f242c425",
+    "racecheck_report": "91dbb142f8feb8786cd6fde6ac035e816b67db14e4b7b400a01386ec106b75c4",
+    "synccheck_report": "a9d061cee538182f762e132abeea7bac7bddb844338f25751bbbb043f242c425",
+    "base_ncu_wrapper_error_log": "27577ed2ce2a1870e112421b66c34fbe98e8888375f4fcf9a0c6989b245fe69c",
+    "nsight_systems_report": "3a7d98f8dbdbfd382d9046b61bdb951f1ae428959dce80a95f83ef151278a93f",
+    "nsight_systems_summary": "82ba75ffd8fa87628e1fc152eeb33027b2b68faa2d212c48bcb9a214395c744f",
+    "nsight_systems_stderr": "5b2019c843d8e801293de746e84f115984ad46ef19ea52b5a54d53713f772cbb",
+    "nsight_compute_report": "1ef08b4846a9b5c14fa45b6c57a4fc0d2af5d92d122f61bdadc0da5b8a404d00",
+    "nsight_compute_details_csv": "71ef9c82ae7aee4a9dbedfeff364a852c221c37ae1fa73230406cd54ff42aac0",
+    "nsight_compute_raw_csv": "4722e695fbf01cd048ac0efc09292050e142f52fccc20ef8ff0f0f6d97149273",
+    "nsight_compute_capture_log": "e1306e9fff22f26b6c73161af79755a742d8cbf20420867a43a22075332b6b1d",
+    "environment_snapshot": "8b5d272c101c488034069e0cb0c2475c720fdba446a46c6425c033c1aa33253c"
+  },
+  "executed_source_sha256": {
+    "profiled_gemm_cu": "ec8f3fdcb065ffa987f77cbe18561a0733e05e3279f5554c64f7d71c1d8c7256",
+    "capture_profile_py": "9eaf020beeff53da56d15c79ab9935baad44624a7bc2e839958426651d529208",
+    "capture_commands_py": "7e2129f08516183c4270ac229cc42f57876e13217d439ce2b15d7048f50650b0"
+  },
+  "validation": {
+    "downloaded_artifact_byte_and_sha256_mismatches": 0,
+    "staged_source_sha256_mismatches": 0,
+    "selected_kernel_count_in_each_profiler": 2,
+    "nsight_systems_instances_per_kernel": 1,
+    "nsight_compute_replay_passes_per_kernel": 18,
+    "nsight_compute_import_stderr_bytes": 0,
+    "reviewed_value_source": "Nsight Compute details and raw CSV exports from the retained native report"
+  },
+  "claim_boundary": "One correctness- and sanitizer-gated FP32 teaching GEMM packet on one SM120 RTX 5090 at one boundary shape. Ordinary timing and a one-launch Nsight Systems trace support a local naive-versus-tiled observation. The privileged one-launch Nsight Compute report adds occupancy, throughput, scheduler, warp-state, and rounded roofline diagnostics for the same retained binary. Because 81 blocks underfill 170 SMs, these counters characterize this tiny fixture only; they establish neither production-kernel performance, a device-wide roofline, shape-family scaling, nor causal attribution of the timing difference."
+}

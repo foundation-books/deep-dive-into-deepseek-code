@@ -1,0 +1,19 @@
+{
+  "files": {
+    "boolcfg/parser.py": "def parse_bool(text):\n    if text == \"true\":\n        return True\n    if text == \"false\":\n        return False\n    raise BoolValueError(text)\n",
+    "boolcfg/errors.py": "class BoolValueError(ValueError):\n    pass\n"
+  },
+  "allowed_paths": ["boolcfg/parser.py"],
+  "patch": {
+    "path": "boolcfg/parser.py",
+    "old": "def parse_bool(text):\n    if text == \"true\":\n        return True\n    if text == \"false\":\n        return False\n    raise BoolValueError(text)\n",
+    "new": "def parse_bool(text):\n    normalized = text.strip().casefold()\n    if normalized == \"true\":\n        return True\n    if normalized == \"false\":\n        return False\n    raise BoolValueError(text)\n"
+  },
+  "cases": [
+    {"input": "true", "expected": true},
+    {"input": " TRUE ", "expected": true},
+    {"input": "False", "expected": false},
+    {"input": " false ", "expected": false},
+    {"input": "yes", "expected_error": "BoolValueError"}
+  ]
+}
