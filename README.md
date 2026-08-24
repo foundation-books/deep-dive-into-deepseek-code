@@ -17,17 +17,17 @@ chapter exercises.
 | Full title | Deep Dive into DeepSeek |
 | Edition | First Edition |
 | Author | Yin Yang |
-| Publication status | Ebook and paperback editions available on Amazon; hardcover editions under publishing |
+| Publication status | Ebook, paperback, and hardcover editions available on Amazon |
 | Language | English |
 | Publisher | Foundation Books Project |
 | Series | Foundation Books |
 | Volume I | Models, Training, and Reasoning |
 | Volume I paperback ASIN | [B0HG7YQF7J](https://www.amazon.com/dp/B0HG7YQF7J) |
-| Volume I hardcover ASIN (under publishing) | [B0HGBDJZGN](https://www.amazon.com/dp/B0HGBDJZGN) |
+| Volume I hardcover ASIN | [B0HGBDJZGN](https://www.amazon.com/dp/B0HGBDJZGN) |
 | Volume I ebook ASIN | [B0HG7XDF5N](https://www.amazon.com/dp/B0HG7XDF5N) |
 | Volume II | Systems, Kernels, and Integration |
 | Volume II paperback ASIN | [B0HG84KZBD](https://www.amazon.com/dp/B0HG84KZBD) |
-| Volume II hardcover ASIN (under publishing) | [B0HGBFM4RG](https://www.amazon.com/dp/B0HGBFM4RG) |
+| Volume II hardcover ASIN | [B0HGBFM4RG](https://www.amazon.com/dp/B0HGBFM4RG) |
 | Volume II ebook ASIN | [B0HG81GMPK](https://www.amazon.com/dp/B0HG81GMPK) |
 
 The book calls this directory the *companion code root*. Paths printed in
