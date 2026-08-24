@@ -5,6 +5,31 @@ is educational sample code, not an installable Python package. The
 `pyproject.toml` file defines a small reader environment for local checks and
 chapter exercises.
 
+<p>
+  <img src="assets/deep-dive-into-deepseek-volume-1-cover.jpg" alt="Deep Dive into DeepSeek Volume I front cover" width="220">
+  <img src="assets/deep-dive-into-deepseek-volume-2-cover.jpg" alt="Deep Dive into DeepSeek Volume II front cover" width="220">
+</p>
+
+## Book Information
+
+| Field | Details |
+| --- | --- |
+| Full title | Deep Dive into DeepSeek |
+| Edition | First Edition |
+| Author | Yin Yang |
+| Publication status | Ebook and paperback editions available on Amazon; hardcover editions under publishing |
+| Language | English |
+| Publisher | Foundation Books Project |
+| Series | Foundation Books |
+| Volume I | Models, Training, and Reasoning |
+| Volume I paperback ASIN | [B0HG7YQF7J](https://www.amazon.com/dp/B0HG7YQF7J) |
+| Volume I hardcover ASIN (under publishing) | [B0HGBDJZGN](https://www.amazon.com/dp/B0HGBDJZGN) |
+| Volume I ebook ASIN | [B0HG7XDF5N](https://www.amazon.com/dp/B0HG7XDF5N) |
+| Volume II | Systems, Kernels, and Integration |
+| Volume II paperback ASIN | [B0HG84KZBD](https://www.amazon.com/dp/B0HG84KZBD) |
+| Volume II hardcover ASIN (under publishing) | [B0HGBFM4RG](https://www.amazon.com/dp/B0HGBFM4RG) |
+| Volume II ebook ASIN | [B0HG81GMPK](https://www.amazon.com/dp/B0HG81GMPK) |
+
 The book calls this directory the *companion code root*. Paths printed in
 the book are relative to this directory.
 
