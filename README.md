@@ -21,14 +21,15 @@ chapter exercises.
 | Language | English |
 | Publisher | Foundation Books Project |
 | Series | Foundation Books |
+| Book homepage | [Sample chapters, overview slides, and edition links](https://foundation-books.github.io/deep-dive-into-deepseek/) |
 | Volume I | Models, Training, and Reasoning |
 | Volume I paperback ASIN | [B0HG7YQF7J](https://www.amazon.com/dp/B0HG7YQF7J) |
 | Volume I hardcover ASIN | [B0HGBDJZGN](https://www.amazon.com/dp/B0HGBDJZGN) |
-| Volume I ebook ASIN | [B0HG7XDF5N](https://www.amazon.com/dp/B0HG7XDF5N) |
+| Volume I ebook ASIN | [B0HHJT5BFB](https://www.amazon.com/dp/B0HHJT5BFB) |
 | Volume II | Systems, Kernels, and Integration |
 | Volume II paperback ASIN | [B0HG84KZBD](https://www.amazon.com/dp/B0HG84KZBD) |
 | Volume II hardcover ASIN | [B0HGBFM4RG](https://www.amazon.com/dp/B0HGBFM4RG) |
-| Volume II ebook ASIN | [B0HG81GMPK](https://www.amazon.com/dp/B0HG81GMPK) |
+| Volume II ebook ASIN | [B0HHJWLFG4](https://www.amazon.com/dp/B0HHJWLFG4) |
 
 The book calls this directory the *companion code root*. Paths printed in
 the book are relative to this directory.
